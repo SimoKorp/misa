@@ -1,0 +1,15 @@
+{
+  "name": "Misä. – Kyl se jossai näkyy.",
+  "short_name": "Misä.",
+  "description": "Mitä Suomen suoratoistopalveluissa on nyt katsomisen arvoista.",
+  "start_url": "/tv/",
+  "scope": "/tv/",
+  "display": "standalone",
+  "background_color": "#f1ebdf",
+  "theme_color": "#f1ebdf",
+  "lang": "fi",
+  "icons": [
+    { "src": "/tv/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/tv/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

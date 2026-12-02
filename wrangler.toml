@@ -1,0 +1,24 @@
+name = "misa"
+main = "src/index.js"
+compatibility_date = "2025-10-01"
+workers_dev = true
+
+# Ei omaa reittiä: hupari.net on nhl-workerin custom domain, ja se välittää /tv/-polut tänne
+# service bindingillä (nhl-teksti-tv/worker/wrangler.toml, binding MISA_APP -> service "misa").
+
+# Sivu: public/tv/ palvellaan polussa /tv/. Worker ensin, koska API-polut ovat samassa /tv/-puussa.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# Sama KV-nimiavaruus kuin nhl-workerilla (ei datan siirtoa): tvsync:, tvmatch:, tvpush:, tvstate, tvcursor ym.
+[[kv_namespaces]]
+binding = "DATA"
+id = "497342ae6b104fc3861f9f5bea76b966"
+
+# UTC. Aamuseuranta varteittain klo 6–9 (src/index.js RUNS). Yksi tilin viidestä ilmaisesta ajastuksesta.
+[triggers]
+crons = ["*/15 6-9 * * *"]
+
+# Secretit (npx wrangler secret put …): TMDB_KEY, OMDB_KEY, VAPID_JWK

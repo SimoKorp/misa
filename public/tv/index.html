@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misä. – Kyl se jossai näkyy.</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Misä.">
+<meta name="theme-color" content="#f1ebdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13110f" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Mitä Suomen suoratoistopalveluissa on nyt katsomisen arvoista. Kyl se jossai näkyy.">
+<meta property="og:title" content="Misä.">
+<meta property="og:description" content="Kyl se jossai näkyy. Suomen suoratoistopalvelut yhdestä paikasta.">
+<meta property="og:image" content="https://hupari.net/tv/og.png">
+<meta property="og:url" content="https://hupari.net/tv/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Elokuvalehti: lämmin musta, kermanvalkoinen muste, yksi punainen korostus. Vaalea teema = paperi. */
+:root{--bg:#f1ebdf;--ink:#1d1914;--muted:#7b705f;--line:#d5cab6;--accent:#c4391d;--paper:#f7f2e8;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --sans:system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#13110f;--ink:#ece3d3;--muted:#8a7f6f;--line:#2e2924;--accent:#ef5b3b;--paper:#1b1815}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.hidden{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+/* masthead */
+header{padding-top:clamp(18px,4vw,36px)}
+.kicker{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:center;text-align:center;
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0}
+h1{text-align:center;font:400 clamp(70px,16vw,170px)/.82 var(--serif);letter-spacing:-.02em;margin:clamp(10px,2.4vw,20px) 0 clamp(10px,2vw,18px)}
+h1 em{color:var(--accent)}
+h1{margin-bottom:0}
+.tagline{text-align:center;font:italic 400 clamp(20px,3.2vw,32px)/1.15 var(--serif);color:var(--muted);margin:2px 0 clamp(16px,3vw,26px)}
+.search{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:6px;cursor:text}
+.search svg,.fbtn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.search svg{color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:11px 8px;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.store{color:var(--muted)}
+.heart{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 19px/1 var(--sans);
+  color:#f4ecdd;background:rgba(20,16,12,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.heart.on{color:#fff;background:var(--accent)}
+.bar .hx{margin-left:auto;font-size:21px}.bar .hx.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{gap:8px}
+.empty{padding:20px 0 40px;max-width:560px}.empty .t{font-size:30px;margin:0 0 8px}
+.mform{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.mform input{font:400 18px var(--sans);background:none;color:var(--ink);border:0;border-bottom:1px solid var(--ink);padding:8px 2px;min-width:0;flex:1 1 160px}
+#mCode{text-transform:uppercase;letter-spacing:.2em;font-family:var(--mono)}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.mhead .code{display:block;font:400 44px/1 var(--serif);letter-spacing:.08em}
+.mmem{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 20px;font:400 15px var(--sans)}
+.mgrid{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:clamp(20px,4vw,48px);align-items:start}
+@media (max-width:760px){.mgrid{grid-template-columns:1fr}}
+#mCard{margin-top:8px;touch-action:pan-y}
+.swipe{position:relative;user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .25s ease;background:var(--bg)}
+.swipe .pic{aspect-ratio:auto;height:min(56vh,560px)}.swipe img{pointer-events:none}
+.swipe .b{padding-top:10px;display:flex;flex-direction:column;gap:5px}.swipe .t{font-size:28px}
+.stamp{position:absolute;top:18px;font:500 15px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border:2px solid;opacity:0;transition:opacity .1s}
+.stamp.yes{left:16px;color:#4ade80;transform:rotate(-12deg)}.stamp.no{right:16px;color:#f87171;transform:rotate(12deg)}
+.swipe.lyes .stamp.yes,.swipe.lno .stamp.no{opacity:1}
+.swipe.end{cursor:default;padding:30px 0}.swipe.end .t{font-size:30px;margin:0 0 6px}
+.mbtns{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.mb{width:62px;height:62px;border-radius:50%;border:1px solid var(--ink);font:400 26px/1 var(--sans);display:grid;place-items:center}
+.mb.yes{background:var(--accent);border-color:var(--accent);color:#fff}
+.ranknote{font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+.tonightbtn{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:14px;padding:14px 16px;
+  background:var(--accent);color:#fff;font:italic 400 22px/1 var(--serif);border-radius:8px}
+.tonightbtn span{font:400 20px var(--sans)}
+body.searching .tonightbtn,body.searching .a2hs{display:none!important}
+.cont-sec{margin-bottom:26px}
+.crow{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding-bottom:4px;touch-action:pan-x}
+.crow::-webkit-scrollbar{display:none}
+.cont{flex:none;width:132px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.cont img,.cont>span:first-child{width:132px;aspect-ratio:2/3;object-fit:cover;background:var(--line);display:block}
+.cont .t{font-size:17px}.cont.ready .m{color:var(--accent)}
+.wbtn{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);padding:8px 10px;border-radius:5px}
+.wbtn.on{background:var(--ink);color:var(--bg)}
+.wchk{width:26px;height:26px;border:1px solid var(--line);border-radius:50%;font:500 13px/1 var(--sans);color:transparent}
+.wchk:hover{color:var(--muted)}.wchk.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.epl tr.seen td:nth-child(3){color:var(--muted)}
+.epl td:first-child{width:34px}
+#todayDlg{max-width:640px}
+.tonight{padding:clamp(16px,4vw,30px)}
+.tonight .m{margin:6px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip2{font:400 15px var(--sans);border:1px solid var(--line);border-radius:999px;padding:8px 13px}
+.chip2[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.big{width:100%;padding:14px;margin:6px 0 20px;font-size:13px}
+#tOut .evs{gap:16px}#tOut .ev{grid-template-columns:70px 1fr}#tOut .ev img,#tOut .ev>span:first-child{width:70px}
+#tOut .link{margin-top:16px}
+.code{font:500 18px var(--mono);letter-spacing:.14em}
+.a2hs{display:grid;grid-template-columns:28px 1fr auto auto;gap:10px;align-items:center;border:1px solid var(--line);background:var(--paper);padding:10px 8px 10px 12px;margin-bottom:22px;border-radius:8px}
+.a2hs svg{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}
+.a2hs>span{display:flex;flex-direction:column;gap:3px;font:400 15px/1.2 var(--sans)}.a2hs .m{text-transform:none;letter-spacing:0}
+.a2hs .btn{padding:9px 12px}
+#a2hsDlg{max-width:460px}.steps{padding:clamp(16px,4vw,28px);margin:0;list-style:none;display:flex;flex-direction:column;gap:16px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;font:400 18px/1.35 var(--serif);counter-increment:s}
+.steps li::before{content:counter(s);font:500 12px/30px var(--mono);text-align:center;border:1px solid var(--ink);border-radius:50%;width:28px;height:28px}
+.steps svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cal-note{max-width:640px;margin:0 0 22px}
+.day{display:grid;grid-template-columns:100px 1fr;gap:14px;border-top:1px solid var(--line);padding:14px 0}
+.day.past{opacity:.55}.day.today .dd b{color:var(--accent)}
+.dd b{display:block;font:400 24px/1 var(--serif);text-transform:capitalize}.dd span{font:500 11px var(--mono);color:var(--muted);letter-spacing:.08em}
+.evs{display:flex;flex-direction:column;gap:12px}
+.ev{display:grid;grid-template-columns:46px 1fr;gap:12px;text-align:left;align-items:start}
+.ev img,.ev>span:first-child{width:46px;aspect-ratio:2/3;object-fit:cover;background:var(--line);display:block}
+.ev>span:last-child{display:flex;flex-direction:column;gap:3px}
+.ev .t{font-size:19px}.ev em{color:var(--accent);font-style:normal}
+.ev .en{font:italic 400 16px/1.2 var(--serif);color:var(--muted)}
+.planner{border:1px solid var(--line);padding:clamp(16px,3vw,26px);margin-bottom:34px;background:var(--paper)}
+.planner .lead{font:400 19px/1.45 var(--serif);margin:6px 0 14px;max-width:62ch}
+.rot{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-direction:column;gap:10px}
+.rot li{display:grid;grid-template-columns:44px auto 1fr;gap:10px;align-items:baseline}
+.rot .mo{font:500 11px var(--mono);color:var(--accent);letter-spacing:.08em}
+.rot .sv{text-decoration:none}
+@media (max-width:520px){.rot li{grid-template-columns:40px 1fr}.rot li .note{grid-column:2}}
+.planner .note{margin:6px 0 0}
+.fbar{display:flex;align-items:center;gap:14px;margin-top:16px;min-width:0}
+.fbtn{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:10px 13px}
+.fbtn svg{width:16px;height:16px}
+.fbtn[aria-expanded=true]{border-color:var(--ink)}
+#fsum{font:400 12px/1.3 var(--mono);letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fpanel{padding:4px 0 2px}
+.qx{font:300 26px/1 var(--sans);color:var(--muted);width:34px;height:34px;flex:none}
+body.searching .seg,body.searching .fbar,body.searching #fpanel,body.searching #views,body.searching #rankNote{display:none!important}
+#gridTitle .link{margin-left:10px;vertical-align:middle}
+.search input{flex:1;min-width:0;font:italic 400 clamp(22px,3.4vw,28px)/1.2 var(--serif);background:none;border:0;color:var(--ink);padding:6px 0;outline:none}
+.search input::placeholder{color:var(--muted)}
+.search input::-webkit-search-cancel-button{filter:grayscale(1)}
+select{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:none;border:0;
+  border-bottom:1px solid var(--ink);padding:7px 18px 6px 0;border-radius:0;-webkit-appearance:none;appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:right 5px top 13px,right 0 top 13px;background-size:5px 5px;background-repeat:no-repeat}
+select option{background:var(--paper);color:var(--ink);text-transform:none}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.filters{margin-top:14px}
+@media (max-width:520px){.filters{gap:12px 16px}.filters select{font-size:11px;letter-spacing:.05em}}
+.tabs{display:flex;gap:4px 24px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;margin-top:22px;box-shadow:inset 0 -1px var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+@media (max-width:700px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent);padding-right:40px}}
+.tab{white-space:nowrap;flex:none}
+.tab{font:400 clamp(20px,2.6vw,26px)/1.1 var(--serif);color:var(--muted);padding:6px 0 10px;border-bottom:2px solid transparent;display:flex;gap:8px;align-items:baseline}
+.tab small{font:500 10px var(--mono);letter-spacing:.1em}
+.tab[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+.tab[aria-pressed=true] small{color:var(--accent)}
+.tab:hover{color:var(--ink)}
+/* alapalkki: Selaa · Kalenteri · Oma lista · Mätsäys */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);
+  background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom))}
+.dock button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:var(--muted);font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;position:relative}
+.dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dock button[aria-pressed=true]{color:var(--ink)}.dock button[aria-pressed=true] svg{stroke:var(--accent)}
+.dock .cnt{position:absolute;top:1px;left:calc(50% + 7px);background:var(--accent);color:#fff;border-radius:9px;font:500 10px/1 var(--mono);padding:3px 5px;letter-spacing:0}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media (min-width:900px){.dock{left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:520px;border:1px solid var(--line);border-radius:14px;padding:6px}}
+.svc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
+.sv{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;gap:7px;align-items:center;padding:4px 0}
+.sv i{width:8px;height:8px;border-radius:50%;border:1px solid currentColor;display:inline-block}
+.sv[aria-pressed=true]{color:var(--ink)}
+.sv[aria-pressed=true] i{background:var(--c);border-color:var(--c)}
+.sv[aria-pressed=false]{text-decoration:line-through;text-decoration-thickness:1px}
+.link{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--ink)}
+#keyRow{margin-top:12px}
+#keyRow input{font:14px var(--mono);background:none;border:0;border-bottom:1px solid var(--ink);color:var(--ink);padding:6px 0}
+
+/* sisältö */
+main.wrap{padding-top:clamp(18px,3vw,32px);padding-bottom:40px}
+h2.sec{font:italic 400 clamp(30px,5vw,48px)/1 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+.status{font:400 12px/1.6 var(--mono);color:var(--muted);max-width:760px;margin:0 0 26px}
+.note{font:400 12px/1.55 var(--mono);color:var(--muted)}
+.m{font:400 11px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:34px 22px}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:28px 14px}}
+.card{cursor:pointer;display:flex;flex-direction:column;min-width:0}
+.pic{position:relative;overflow:hidden;background:var(--line);aspect-ratio:2/3}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.02);transition:transform .5s ease,filter .5s ease}
+.card:hover .pic img{transform:scale(1.035);filter:saturate(1.05)}
+.num{position:absolute;left:10px;bottom:8px;font:400 clamp(38px,4.6vw,54px)/.8 var(--serif);color:transparent;-webkit-text-stroke:1.1px #f4ecdd;
+  text-shadow:0 2px 18px rgba(0,0,0,.45);pointer-events:none;letter-spacing:-.04em}
+.card .b{padding-top:10px;display:flex;flex-direction:column;gap:5px}
+.t{font:400 21px/1.08 var(--serif);letter-spacing:-.005em}
+.card:hover .t{color:var(--accent)}
+.rats{display:flex;flex-wrap:wrap;gap:3px 12px;font:500 11px/1.3 var(--mono);min-height:14px}
+.r b{font-weight:500;color:var(--muted);margin-right:4px;letter-spacing:.06em}
+.r.rt b{color:var(--accent)}
+.prv{display:flex;flex-wrap:wrap;gap:3px 12px;font:400 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prv span{display:inline-flex;align-items:center;gap:5px}
+.prv i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.none{font:italic 13px var(--serif);color:var(--muted)}
+.more{margin-top:34px}
+
+/* jaksot */
+.eps .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:38px 26px}
+.ep .pic{aspect-ratio:16/9}
+.ep .score{position:absolute;right:0;bottom:0;background:var(--bg);color:var(--ink);padding:6px 10px 2px 12px;font:400 38px/1 var(--serif);letter-spacing:-.02em}
+.ep .score small{font:500 9px var(--mono);letter-spacing:.12em;color:var(--muted);display:block;text-align:right;margin-top:2px}
+.ep .en{font:italic 400 17px/1.2 var(--serif);color:var(--muted)}
+
+/* tietosivu */
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);max-width:980px;width:calc(100% - 24px);max-height:calc(100% - 24px)}
+dialog::backdrop{background:rgba(10,8,6,.78);backdrop-filter:blur(3px)}
+.bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 10px 10px clamp(18px,4vw,40px);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar span{font:italic 400 19px/1.2 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .2s}
+dialog.scrolled .bar span{opacity:1}
+.x{width:40px;height:40px;flex:none;display:grid;place-items:center;font:300 26px/1 var(--sans);color:var(--ink);border:1px solid var(--line);border-radius:50%}
+.x:hover{background:var(--ink);color:var(--paper)}
+.dlg{padding:clamp(14px,3vw,30px) clamp(18px,4vw,40px) clamp(18px,4vw,40px);display:grid;grid-template-columns:220px 1fr;gap:clamp(18px,3vw,36px)}
+.dlg>div:first-child img{width:100%;display:block}
+@media (max-width:640px){.dlg{grid-template-columns:1fr}.dlg>div:first-child img{max-width:150px}}
+.dlg h2{font:400 clamp(36px,6vw,60px)/.95 var(--serif);margin:0;letter-spacing:-.015em}
+.dlg h2 span{font:500 12px var(--mono);color:var(--muted);letter-spacing:.1em;vertical-align:middle}
+.dlg h3{font:italic 400 26px/1.1 var(--serif);margin:0 0 12px}
+.dlg p{font:400 17px/1.55 var(--serif);max-width:60ch}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.ratrow{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:14px 0 4px;font:500 12px var(--mono)}
+.prov{display:flex;flex-direction:column;gap:8px;margin:14px 0;padding-top:14px;border-top:1px solid var(--line)}
+.prov strong{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.prov .prv{font-size:12px}
+.recs,.epl{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px}
+.recs .grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:24px 16px;margin-top:14px}
+.recs .t{font-size:17px}
+.epl table{width:100%;border-collapse:collapse}
+.epl td{padding:9px 8px 9px 0;border-top:1px solid var(--line);vertical-align:baseline}
+.epl td:nth-child(2){font:500 11px var(--mono);color:var(--muted);width:2.2em}
+.epl td:nth-child(3){font:400 17px/1.25 var(--serif)}
+.epl td:nth-child(5){font:500 11px var(--mono);white-space:nowrap;text-align:right}
+.epl tr.best td:nth-child(3){color:var(--accent);font-style:italic}
+.epl tr.future td{opacity:.5}
+.star{color:var(--accent)}
+form.report{border-top:1px solid var(--line);padding-top:12px;margin-top:8px;display:flex;flex-direction:column;gap:10px}
+form.report textarea{font:14px var(--sans);background:none;color:var(--ink);border:1px solid var(--line);padding:8px}
+.btn{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:10px 14px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+#repDlg>div{padding:clamp(18px,4vw,36px)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font:400 11px/1.7 var(--mono);color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Mi<em>sä.</em></h1>
+  <p class="tagline">Kyl se jossai näkyy.</p>
+  <div id="keyRow" class="row hidden">
+    <input id="keyInput" type="password" placeholder="TMDB API -avain" autocomplete="off">
+    <button class="btn" id="saveKey">Tallenna avain</button>
+    <span class="note">Avain tallennetaan vain tämän selaimen muistiin.</span>
+  </div>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="Hae elokuvaa tai sarjaa…" aria-label="Hae" enterkeyhint="search" autocomplete="off"><button class="qx hidden" id="qx" aria-label="Tyhjennä haku">×</button></label>
+  <div class="seg" id="avail" role="group" aria-label="Saatavuus"><button data-v="stream">Suoratoisto</button><button data-v="buy">Osta &amp; vuokraa</button></div>
+  <div class="fbar"><button class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Suodata</button><span id="fsum"></span></div>
+  <div class="fpanel hidden" id="fpanel">
+    <div class="row filters">
+      <select id="type" aria-label="Tyyppi"><option value="all">Elokuvat ja sarjat</option><option value="movie">Elokuvat</option><option value="tv">Sarjat</option></select>
+      <select id="genre" aria-label="Lajityyppi"></select>
+      <select id="era" aria-label="Aikakausi"></select>
+    </div>
+    <div class="svc" id="services"></div>
+  </div>
+  <nav class="tabs" id="views"></nav>
+</header>
+<main class="wrap">
+  <div class="a2hs hidden" id="a2hs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 9v6M9 12h6"/></svg>
+    <span><b>Lisää Misä. kotivalikkoon</b><span class="m">Aukeaa kuin sovellus, ja ilmoitukset toimivat.</span></span>
+    <button class="btn" id="a2hsBtn">Lisää</button><button class="qx" id="a2hsX" aria-label="Piilota">×</button></div>
+  <section class="hidden cont-sec" id="cont"></section>
+  <section class="hidden" id="extra"></section>
+  <section class="eps hidden" id="eps">
+    <div class="grid" id="epsGrid"></div></section>
+  <h2 class="sec" id="gridTitle"></h2>
+  <p class="ranknote" id="rankNote"></p>
+  <div class="status" id="status"></div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button id="more" class="btn hidden">Näytä lisää</button></div>
+</main>
+<nav class="dock" id="dock" aria-label="Päävalikko"></nav>
+<dialog id="dlg"></dialog>
+<dialog id="todayDlg"></dialog>
+<dialog id="a2hsDlg"></dialog>
+<dialog id="repDlg"></dialog>
+<footer class="wrap">
+  <p><button class="link hidden" id="a2hsLink">Lisää kotivalikkoon</button> <button class="link" id="reportsBtn">Virheilmoitukset (<span id="repCount">0</span>)</button></p>
+  Tiedot: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Arviot: IMDb, Rotten Tomatoes ja Metacritic <a href="https://www.omdbapi.com" target="_blank" rel="noopener">OMDb:n</a> kautta. Saatavuustiedot: <a href="https://www.justwatch.com/fi" target="_blank" rel="noopener">JustWatch</a>.
+  Tämä tuote käyttää TMDB:n rajapintaa, mutta TMDB ei ole hyväksynyt tai sertifioinut sitä.
+</footer>
+<script>
+const SERVICES=[
+  {id:8,name:'Netflix',color:'#e50914'},
+  {id:1899,name:'HBO Max',color:'#002be7'},
+  {id:119,name:'Prime Video',color:'#00a8e1',alias:[]},
+  {id:76,name:'Viaplay',color:'#6b2fb3'},
+  {id:1773,name:'SkyShowtime',color:'#8a8a8a',alias:[2801]},
+  {id:337,name:'Disney+',color:'#113ccf'},
+  {id:350,name:'Apple TV+',color:'#a2aaad'},
+  {id:323,name:'Yle Areena',color:'#00b4c8',free:true},
+  {id:338,name:'Ruutu',color:'#ff5a00'},
+  {id:2029,name:'MTV Katsomo',color:'#d4145a'},
+];
+const ALIAS={};SERVICES.forEach(s=>{ALIAS[s.id]=s;(s.alias||[]).forEach(a=>ALIAS[a]=s)});
+// Verkossa (hupari.net/tv/) kutsut kulkevat palvelimen kautta, jolla on avain. Paikallisena tiedostona avain kysytään.
+const PROXY=location.protocol!=='file:';
+const API=PROXY?'api':'https://api.themoviedb.org/3', IMG='https://image.tmdb.org/t/p/';
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let KEY=PROXY?'proxy':store.get('tmdbKey','');
+let selected=new Set(store.get('services',SERVICES.map(s=>s.id)));
+// uudet palvelut (esim. Apple TV+) valituiksi myös niille, joilla on jo tallennettu valinta
+{const known=store.get('knownSvc',[8,1899,119,76,1773,337]);SERVICES.forEach(x=>{if(!known.includes(x.id))selected.add(x.id)});store.set('knownSvc',SERVICES.map(x=>x.id));store.set('services',[...selected])}
+let page=1,mode='discover',lastItems=[],gen=0;
+const checked=store.get('checked',{}); // "tv:123" -> {at, services:[ids]}
+
+function fmtDate(ts){return new Date(ts).toLocaleString('fi-FI',{day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+async function api(path,params={}){
+  const u=new URL(API+path,location.href);if(!PROXY)u.searchParams.set('api_key',KEY);u.searchParams.set('language','fi-FI');
+  for(const[k,v]of Object.entries(params))u.searchParams.set(k,v);
+  const r=await fetch(u);if(r.status===401&&!PROXY){KEY='';store.set('tmdbKey','');showKey();throw new Error('API-avain ei kelpaa')}
+  if(!r.ok)throw new Error('TMDB-virhe '+r.status);return r.json();
+}
+// Returns our services (deduped) that stream this title in FI, plus TMDB/JustWatch link
+const provCache={};
+async function providers(type,id){
+  const k=type+':'+id;if(provCache[k])return provCache[k];
+  const p=api(`/${type}/${id}/watch/providers`).then(d=>{
+    const fi=d.results?.FI||{};const seen=new Map();
+    (fi.flatrate||[]).concat(fi.free||[],fi.ads||[]).forEach(p=>{const s=ALIAS[p.provider_id];if(s)seen.set(s.id,s)});
+    const nm=l=>[...new Set((l||[]).map(p=>STORE_NAME[p.provider_name]||p.provider_name))];
+    const rent=nm(fi.rent),buy=nm(fi.buy);
+    const res={services:[...seen.values()],link:fi.link||null,other:(fi.flatrate||[]).filter(p=>!ALIAS[p.provider_id]).map(p=>p.provider_name),
+      rent,buy,stores:[...new Set([...rent,...buy])]};
+    const prev=checked[k];
+    checked[k]={at:Date.now(),services:res.services.map(s=>s.id),first:prev?.first||Date.now()};
+    if(prev&&prev.services.join()!==checked[k].services.join())checked[k].changedAt=Date.now();else if(prev?.changedAt)checked[k].changedAt=prev.changedAt;
+    store.set('checked',checked);return res;
+  });
+  provCache[k]=p;return p;
+}
+// Vuokraus- ja ostokaupat Suomessa (TMDB-tunnukset discoveria varten) ja lyhyemmät nimet
+const STORES='2|3|10|35|68|76|423|426|540|553';
+const STORE_NAME={'Apple TV Store':'Apple TV','Google Play Movies':'Google Play','Amazon Video':'Prime Video -kauppa','Microsoft Store':'Microsoft','Viaplay':'Viaplay-kauppa'};
+let avail=store.get('avail','stream');
+const isBuy=()=>avail==='buy';
+function storeBadges(p){const l=p.stores;return l.length?`<div class="prv store">${l.slice(0,3).map(n=>`<span>${esc(n)}</span>`).join('')}${l.length>3?`<span>+${l.length-3}</span>`:''}</div>`:`<span class="none">Ei vuokrattavissa</span>`}
+function badges(list){return list.length?`<div class="prv">${list.map(s=>`<span style="--c:${s.color}"><i></i>${s.name}</span>`).join('')}</div>`:`<span class="none">Ei valituissa palveluissa</span>`}
+function titleOf(it){return it.title||it.name}
+function yearOf(it){return (it.release_date||it.first_air_date||'').slice(0,4)}
+// TMDB-avainsanat ("|" = tai). Miekka ja magia: yksikin "vahva" (sword and sorcery, high/epic/medieval fantasy, ritari,
+// miekkailu, haltiat, velho, lohikäärme, hirviönmetsästäjä) tai kaksi "heikkoa" (fantasiamaailma, dark fantasy,
+// taikuus, kuningas, kuningaskunta). Näin mukaan tulevat Witcher ja Game of Thrones, mutta eivät Supernatural tai Pokémon.
+const KW={
+  strong:'234213|388865|211227|375250|372263|271888|10466|10491|9725|1400|1938|603|177912|12554|342640|303364',
+  weak:'170362|177895|2343|13084|4152',
+  dragon:'12554|342640|283749|252344|335913|278238',
+};
+KW.sword=KW.strong+'|'+KW.weak;
+KW.fantasy=KW.sword+'|5147|10821|616|177901|4252';
+// Lajityypit: TMDB:n elokuva- ja sarjagenret ovat eri tunnuksin ("|" = tai). null = ei tätä tyyppiä.
+const GENRES=[
+  {k:'',name:'Kaikki lajityypit'},
+  {k:'draama',name:'Draama',movie:'18',tv:'18'},
+  {k:'komedia',name:'Komedia',movie:'35',tv:'35'},
+  {k:'toiminta',name:'Toiminta ja seikkailu',movie:'28|12',tv:'10759'},
+  // TMDB:n sarjagenre 10765 on "Sci-Fi & Fantasy", joten sarjoissa fantasia rajataan lisäksi avainsanoilla (muuten mukana mm. Black Mirror)
+  {k:'fantasia',name:'Fantasia',movie:'14',tv:'10765',kw:{tv:KW.fantasy}},
+  {k:'miekka',name:'Miekka ja magia',movie:'14',tv:'10765',kw:{movie:KW.sword,tv:KW.sword},test:'sword',without:{movie:'10751',tv:'10762,10751'}},
+  {k:'lohikaarmeet',name:'Lohikäärmeet',movie:'',tv:'',kw:{movie:KW.dragon,tv:KW.dragon},without:{tv:'10762'}},
+  {k:'scifi',name:'Scifi',movie:'878',tv:'10765'},
+  {k:'rikos',name:'Rikos',movie:'80',tv:'80'},
+  {k:'jannitys',name:'Jännitys ja mysteeri',movie:'53|9648',tv:'9648'},
+  {k:'kauhu',name:'Kauhu',movie:'27',tv:null},
+  {k:'romantiikka',name:'Romantiikka',movie:'10749',tv:null},
+  {k:'animaatio',name:'Animaatio',movie:'16',tv:'16'},
+  {k:'perhe',name:'Perhe ja lapset',movie:'10751',tv:'10751|10762'},
+  {k:'dokumentti',name:'Dokumentti',movie:'99',tv:'99'},
+  {k:'historia',name:'Historia ja sota',movie:'36|10752',tv:'10768'},
+  {k:'reality',name:'Tosi-TV',movie:null,tv:'10764'},
+];
+const ERAS=[
+  {k:'',name:'Kaikki vuodet'},
+  {k:'new',name:'Uutuudet (viim. 12 kk)'},
+  {k:'2020',name:'2020-luku',from:'2020-01-01'},
+  {k:'2010',name:'2010-luku',from:'2010-01-01',to:'2019-12-31'},
+  {k:'2000',name:'2000-luku',from:'2000-01-01',to:'2009-12-31'},
+  {k:'old',name:'Klassikot (ennen 2000)',to:'1999-12-31'},
+];
+const VIEWS=[
+  {k:'hot',name:'Puhutuimmat',title:'Tämän viikon trendaavimmat, arvio vähintään 7/10'},
+  {k:'popular',name:'Suosituimmat'},
+  {k:'top',name:'Parhaat',title:'Parhaiten arvostellut (riittävästi ääniä)'},
+  {k:'episodes',name:'Huippujaksot',title:'Viime kuukauden selvästi keskiarvoa paremmat jaksot'},
+  {k:'new',name:'Uutta',title:'Mitä palveluihin on saapunut ja mitä poistunut (seuranta joka aamu)'},
+  {k:'calendar',name:'Kalenteri',title:'Omalla listalla olevien sarjojen uudet jaksot ja elokuvien julkaisut'},
+  {k:'list',name:'Oma lista',title:'Sydämellä merkityt ja tilausvahti'},
+  {k:'match',name:'Mätsäys',title:'Pyyhkikää kaksin tai porukalla – näette mistä kaikki tykkäävät'},
+];
+const pendingCode=(new URLSearchParams(location.search).get('match')||'').toUpperCase().replace(/[^A-Z2-9]/g,'').slice(0,5);
+let view=pendingCode?'match':new URLSearchParams(location.search).get('view')||store.get('view','hot'),genre=store.get('genre',''),era=store.get('era','');
+const today=()=>new Date().toISOString().slice(0,10);
+const daysAgo=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+function eraRange(){const e=ERAS.find(x=>x.k===era)||ERAS[0];return e.k==='new'?{from:daysAgo(365),to:today()}:{from:e.from,to:e.to}}
+function genreIds(type){const g=GENRES.find(x=>x.k===genre);return !g||!g.k?'':g[type]} // '' = kaikki, null = ei sovellu
+const curGenre=()=>GENRES.find(x=>x.k===genre);
+function kwIds(type){return curGenre()?.kw?.[type]||''}
+function withoutIds(type){return curGenre()?.without?.[type]||''}
+// Avainsanarajaus nimikkeille, joita ei haettu discoverilla (trendit, haku): avainsanat haetaan nimikkeittäin (välimuistissa)
+const kwCache={};
+function kwOk(it){
+  const want=kwIds(it.media_type);if(!want)return Promise.resolve(true);
+  const k=it.media_type+':'+it.id;
+  const p=kwCache[k]||(kwCache[k]=api(`/${it.media_type}/${it.id}/keywords`).then(d=>(d.keywords||d.results||[]).map(x=>x.id)).catch(()=>[]));
+  const has=list=>list.split('|').filter(id=>ids.includes(+id)).length;let ids;
+  return p.then(x=>{ids=x;return curGenre()?.test==='sword'?has(KW.strong)>0||has(KW.weak)>=2:has(want)>0});
+}
+const mineKw=it=>kwOk(it).then(ok=>ok&&onMine(it));
+function dateOf(it){return it.release_date||it.first_air_date||''}
+// Paikallinen suodatus hakutuloksille ja trendeille (discover suodattaa palvelimella)
+function localOk(it,type){
+  if(type!=='all'&&it.media_type!==type)return false;
+  const g=genreIds(it.media_type);if(g===null)return false;
+  if(g&&!g.split('|').some(id=>(it.genre_ids||[]).includes(+id)))return false;
+  const wo=withoutIds(it.media_type);if(wo&&wo.split(',').some(id=>(it.genre_ids||[]).includes(+id)))return false;
+  const {from,to}=eraRange(),d=dateOf(it);
+  if((from||to)&&!d)return false;
+  if(from&&d<from)return false;if(to&&d>to)return false;
+  return true;
+}
+// "Hyvin arvosteltu": TMDB vähintään 7/10, tuoreilla riittää vähempi äänimäärä
+function wellRated(it){const v=it.vote_average||0,c=it.vote_count||0,d=dateOf(it);return v>=7&&(c>=50||(d>=daysAgo(120)&&c>=10))}
+
+// Arviot (IMDb, RT, Metacritic) workerin kautta. Jos OMDb-avainta ei ole, näytetään vain TMDB-arvio listasta.
+const ratCache={};let omdbOn=PROXY?null:false;
+function ratings(type,id){
+  if(omdbOn===false)return Promise.resolve(null);
+  const k=type+':'+id;
+  return ratCache[k]||(ratCache[k]=fetch(`api/x/ratings/${type}/${id}?v=2`).then(r=>r.ok?r.json():null).then(d=>{if(d&&!d.omdb)omdbOn=false;else if(d)omdbOn=true;return d}).catch(()=>null));
+}
+const f1=n=>(Math.round(n*10)/10).toFixed(1).replace('.',',');
+function ratHtml(r,it,all){
+  const parts=[];
+  if(r?.imdb)parts.push(`<span class="r imdb" title="IMDb, ${r.imdb.votes.toLocaleString('fi-FI')} ääntä"><b>IMDb</b>${f1(r.imdb.rating)}</span>`);
+  if(r?.rt)parts.push(`<span class="r rt" title="Rotten Tomatoes (kriitikot)"><b>RT</b>${esc(r.rt)}</span>`);
+  if(r?.mc)parts.push(`<span class="r mc" title="Metacritic"><b>MC</b>${r.mc}</span>`);
+  if((all||!parts.length)&&(r?.tmdb||it.vote_count))parts.push(`<span class="r tmdb" title="TMDB, ${(r?.tmdb?.votes??it.vote_count).toLocaleString('fi-FI')} ääntä"><b>TMDB</b>${f1(r?.tmdb?.rating??it.vote_average)}</span>`);
+  return parts.join('');
+}
+function card(it,small){
+  const el=document.createElement('div');el.className='card';
+  el.innerHTML=`<div class="pic">${it.poster_path?`<img loading="lazy" alt="" src="${IMG+(small?'w185':'w342')+it.poster_path}">`:''}${it._rank?`<span class="num" title="Sija ${it._rank}">${it._rank}</span>`:''}</div><div class="b"><div class="m">${yearOf(it)} · ${it.media_type==='tv'?'Sarja':'Elokuva'}</div><div class="t">${esc(titleOf(it))}</div><div class="rats">${ratHtml(null,it)}</div><div class="pv"></div></div>`;
+  el.onclick=()=>openDetail(it);el.querySelector('.pic').appendChild(heartBtn(it));
+  providers(it.media_type,it.id).then(p=>{el.querySelector('.pv').outerHTML=isBuy()&&!small?storeBadges(p):badges(p.services.filter(s=>selected.has(s.id)||small))}).catch(()=>{});
+  ratings(it.media_type,it.id).then(r=>{if(r)el.querySelector('.rats').innerHTML=ratHtml(r,it)});
+  return el;
+}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function setStatus(t){$('#status').textContent=t}
+const onStream=(it)=>providers(it.media_type,it.id).then(p=>p.services.some(s=>selected.has(s.id))).catch(()=>false);
+const onMine=(it)=>isBuy()?providers(it.media_type,it.id).then(p=>p.stores.length>0).catch(()=>false):onStream(it);
+
+// ---- Oma lista (selaimen muistissa) ----
+let LIST=store.get('list',{}); // "tv:123" -> {type,id,title,poster,date,added}
+const lkey=it=>it.media_type+':'+it.id;
+const inList=it=>!!LIST[lkey(it)];
+function toggleList(it){
+  const k=lkey(it),rm=store.get('removed',{});
+  if(LIST[k]){delete LIST[k];rm[k]=Date.now()}
+  else{delete rm[k];LIST[k]={type:it.media_type,id:it.id,title:titleOf(it),orig:it.original_title||it.original_name||'',poster:it.poster_path||null,
+    date:dateOf(it),genre_ids:it.genre_ids||[],vote_average:it.vote_average,vote_count:it.vote_count,added:Date.now()}}
+  store.set('removed',rm);store.set('list',LIST);renderViews();if(typeof syncSoon==='function')syncSoon();
+  document.querySelectorAll(`[data-heart="${k}"]`).forEach(b=>setHeart(b,!!LIST[k]));
+  if(window.onListChange)window.onListChange();
+}
+function setHeart(b,on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.title=on?'Poista omalta listalta':'Lisää omalle listalle';b.textContent=on?'♥':'♡'}
+function heartBtn(it,cls='heart'){
+  const b=document.createElement('button');b.className=cls;b.dataset.heart=lkey(it);setHeart(b,inList(it));
+  b.onclick=e=>{e.stopPropagation();toggleList(it)};return b;
+}
+const listItems=()=>Object.values(LIST).sort((a,b)=>b.added-a.added).map(x=>({media_type:x.type,id:x.id,title:x.type==='movie'?x.title:undefined,
+  name:x.type==='tv'?x.title:undefined,original_title:x.orig,poster_path:x.poster,release_date:x.type==='movie'?x.date:undefined,
+  first_air_date:x.type==='tv'?x.date:undefined,genre_ids:x.genre_ids,vote_average:x.vote_average,vote_count:x.vote_count}));
+
+// ---- Kalenteri: listan sarjojen tulevat jaksot ja elokuvien julkaisut ----
+// Arvio Suomen julkaisupäivästä: yhdysvaltalaisten kanavien (HBO, AMC, FX, ABC, NBC, CBS, Showtime, Starz, Paramount+, Hulu)
+// jaksot tulevat USA:n illasta, eli Suomeen yleensä seuraavana aamuna. Suoratoistopalvelujen omat sarjat julkaistaan
+// maailmanlaajuisesti samana päivänä.
+const US_EVENING=new Set([49,3186,174,88,2,6,16,67,318,453,19,71,1709]); // Paramount+/Showtime-suoratoisto julkaisee yöllä USA:n aikaa = sama päivä
+const GLOBAL_STREAM=new Set([213,2739,2552,1024]); // Netflix, Disney+, Apple TV+, Prime Video: sama päivä kaikkialla
+const addDays=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const fiDay=d=>new Date(d+'T12:00:00Z').toLocaleDateString('fi-FI',{weekday:'short',day:'numeric',month:'numeric'});
+const upCache={};
+function upcoming(id){return upCache[id]||(upCache[id]=fetch(`api/x/upcoming/${id}?v=2`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}))}
+async function movieDates(id){
+  const d=await api(`/movie/${id}/release_dates`);
+  const pick=(c,t)=>(d.results.find(r=>r.iso_3166_1===c)?.release_dates||[]).filter(r=>r.type===t).map(r=>r.release_date.slice(0,10)).sort()[0]||null;
+  return {cinema:pick('FI',3),digital:pick('FI',4)||pick('US',4),digitalUS:!pick('FI',4)&&!!pick('US',4)};
+}
+async function renderCalendar(my){
+  const box=$('#extra');const items=listItems();
+  if(!items.length){box.innerHTML=emptyList('Kalenteriin tulevat omalle listalle lisäämiesi sarjojen uudet jaksot ja elokuvien julkaisut.');return}
+  box.innerHTML='<p class="m">Haetaan julkaisuja…</p>';
+  const now=today(),past=addDays(now,-7),until=addDays(now,180);
+  const ev=[];
+  await Promise.all(items.map(async it=>{
+    try{
+      if(it.media_type==='tv'){
+        const d=await upcoming(it.id);if(!it.poster_path&&d.poster)it.poster_path=d.poster;const late=d.networks.some(n=>US_EVENING.has(n))&&!d.networks.some(n=>GLOBAL_STREAM.has(n));
+        // saman päivän jaksot yhdeksi riviksi (esim. kaksi jaksoa kerralla)
+        const byDay={};
+        const w=watchedOf(lkey(it));
+        d.episodes.forEach(e=>{const fi=late?addDays(e.air,1):e.air;if(fi>=past&&fi<=until&&!epBefore(e.s,e.n,w))(byDay[fi]=byDay[fi]||[]).push(e)});
+        Object.entries(byDay).forEach(([fi,es])=>{const a=es[0],z=es[es.length-1],one=es.length===1;
+          ev.push({it,fi,late,what:`Kausi ${a.s} · ${one?'Jakso '+a.n:'Jaksot '+a.n+'–'+z.n}`,
+            sub:one&&a.name&&!/^Jakso \d+$/.test(a.name)?a.name:'',
+            tag:es.some(e=>e.type==='finale')?'Kauden päätös':a.n===1?'Kauden ensi-ilta':''})});
+      }else{
+        const d=await movieDates(it.id);
+        if(d.cinema&&d.cinema>=past&&d.cinema<=until)ev.push({it,fi:d.cinema,what:'Elokuvateattereissa',sub:'',tag:'Ensi-ilta'});
+        if(d.digital&&d.digital>=past&&d.digital<=until)ev.push({it,fi:d.digital,what:d.digitalUS?'Digijulkaisu (USA)':'Digijulkaisu',sub:'',tag:'Vuokrattavissa'});
+      }
+    }catch(e){}
+  }));
+  if(my!==gen)return;
+  ev.sort((a,b)=>a.fi.localeCompare(b.fi));
+  if(!ev.length){box.innerHTML='<p class="none">Listasi sarjoille ei ole tiedossa uusia jaksoja seuraavan puolen vuoden ajalle.</p>';return}
+  const groups={};ev.forEach(e=>(groups[e.fi]=groups[e.fi]||[]).push(e));
+  box.innerHTML=`<p class="note cal-note">Päivät ovat arvio julkaisusta Suomessa: yhdysvaltalaisten kanavien jaksot tulevat yleensä seuraavana aamuna, suoratoistopalvelujen omat samana päivänä.</p>`+
+    Object.entries(groups).map(([d,list])=>`<div class="day${d<now?' past':''}${d===now?' today':''}"><div class="dd"><b>${d===now?'Tänään':d===addDays(now,1)?'Huomenna':fiDay(d).split(' ')[0]}</b><span>${fiDay(d).split(' ').slice(1).join(' ')}</span></div><div class="evs">${
+      list.map((e,i)=>`<button class="ev" data-k="${d}:${i}">${e.it.poster_path?`<img alt="" loading="lazy" src="${IMG}w92${e.it.poster_path}">`:'<span></span>'}<span><span class="t">${esc(titleOf(e.it))}</span><span class="m">${e.what}${e.tag?' · <em>'+e.tag+'</em>':''}</span>${e.sub?`<span class="en">${esc(e.sub)}</span>`:''}<span class="pv"></span></span></button>`).join('')}</div></div>`).join('');
+  box.querySelectorAll('.ev').forEach(b=>{const [d,i]=b.dataset.k.split(/:(?=\d+$)/),it=groups[d][+i].it;b.onclick=()=>openDetail(it);
+    providers(it.media_type,it.id).then(p=>{const l=p.services;b.querySelector('.pv').outerHTML=l.length?badges(l):p.stores.length?storeBadges(p):''}).catch(()=>{})});
+}
+
+// ---- Tilausvahti: mitkä palvelut kattavat listasta eniten ----
+function emptyList(t){return `<div class="empty"><p class="t">Listasi on vielä tyhjä.</p><p class="note">Lisää nimikkeitä sydämellä ♡ julisteen kulmasta tai tietosivulta. ${t}</p></div>`}
+async function renderList(my){
+  const box=$('#extra');const items=listItems();
+  $('#grid').innerHTML='';
+  if(!items.length){box.innerHTML=emptyList('Listan perusteella näet myös, minkä palvelun tilaaminen kannattaa.');box.appendChild(syncBox());box.appendChild(pushBox());return}
+  box.innerHTML='<p class="m">Lasketaan…</p>';
+  const pv=await Promise.all(items.map(it=>providers(it.media_type,it.id).catch(()=>({services:[],stores:[]}))));
+  if(my!==gen)return;
+  // ahne joukkopeite: kuukausi kerrallaan palvelu, joka tuo eniten vielä katsomattomia
+  const left=new Set(items.map((_,i)=>i)),plan=[];
+  // ilmaiset palvelut (Yle Areena) eivät vaadi tilausta: ne katsotaan "aina" eikä niitä lasketa kiertoon
+  const freeS=SERVICES.filter(s=>s.free&&selected.has(s.id)),freeGot=[...left].filter(i=>pv[i].services.some(x=>freeS.some(f=>f.id===x.id)));
+  freeGot.forEach(i=>left.delete(i));
+  while(left.size&&plan.length<SERVICES.length){
+    let best=null;
+    SERVICES.filter(s=>!s.free).forEach(s=>{const got=[...left].filter(i=>pv[i].services.some(x=>x.id===s.id));if(got.length&&(!best||got.length>best.got.length))best={s,got}});
+    if(!best)break;best.got.forEach(i=>left.delete(i));plan.push(best);
+  }
+  const rentOnly=[...left].filter(i=>pv[i].stores.length),nowhere=[...left].filter(i=>!pv[i].stores.length);
+  const counts=SERVICES.map(s=>({s,n:items.filter((_,i)=>pv[i].services.some(x=>x.id===s.id)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+  const names=ix=>ix.map(i=>esc(titleOf(items[i]))).join(', ');
+  box.innerHTML=`<section class="planner"><h2 class="sec">Tilausvahti</h2>
+    ${plan.length?`<p class="lead">${plan.length===1?`<b>${plan[0].s.name}</b> riittää: siellä on ${plan[0].got.length}/${items.length} listasi nimikkeistä.`:
+      `Paras yksittäinen palvelu on <b>${plan[0].s.name}</b> (${plan[0].got.length}/${items.length}). Tilaamalla vuorotellen saat katsottua ${items.length-left.size}/${items.length}:`}</p>
+    <ol class="rot">${plan.map((p,i)=>`<li><span class="mo">${i+1}. kk</span><span class="sv" style="--c:${p.s.color}" aria-pressed="true"><i></i>${p.s.name}</span><span class="note">${p.got.length} ${i?'uutta':'nimikettä'}: ${names(p.got)}</span></li>`).join('')}</ol>`:
+      '<p class="lead">Mikään listasi nimike ei ole tällä hetkellä seuraamissasi palveluissa.</p>'}
+    ${freeGot.length?`<p class="note">Ilmaiseksi (${freeS.map(s=>s.name).join(', ')}): ${names(freeGot)}</p>`:''}
+    ${rentOnly.length?`<p class="note">Vain vuokrattavissa: ${names(rentOnly)}</p>`:''}
+    ${nowhere.length?`<p class="note">Ei saatavilla Suomessa juuri nyt: ${names(nowhere)}</p>`:''}
+    ${counts.length>1?`<p class="note">Kaikki palvelut: ${counts.map(c=>`${c.s.name} ${c.n}`).join(' · ')}</p>`:''}
+  </section><h2 class="sec">Oma lista <span class="m">${items.length}</span></h2>`;
+  box.querySelector('.planner').after(pushBox());box.querySelector('.pushbox').after(syncBox());
+  items.forEach(it=>$('#grid').appendChild(card(it)));
+}
+window.onListChange=()=>{syncList();if(view==='list'||view==='calendar')load()};
+// ---- Mätsäys: sama julistepakka kaikille, pyyhkäisy oikealle = tykkään. Mätsit = useampi tykkää. ----
+let MATCH=store.get('match',null); // {code, member}
+let mState=null,mPoll=null,mQueue={},mSendT=null;
+const myVotes=()=>store.get('mvotes:'+MATCH?.code,{});
+const mPost=(p,b)=>fetch('api/match/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j});
+const matchLink=c=>`${location.origin}/tv/?match=${c}`;
+async function buildDeck(){
+  const type=$('#type').value,ps=[...selected].join('|');
+  const types=(type==='all'?['movie','tv']:[type]).filter(t=>genreIds(t)!==null);
+  const {from,to}=eraRange();
+  const reqs=[];
+  types.forEach(t=>[1,2].forEach(page=>{
+    const p={watch_region:'FI',with_watch_providers:ps,with_watch_monetization_types:'flatrate|free|ads',sort_by:'popularity.desc',page,'vote_count.gte':t==='movie'?300:100};
+    const g=genreIds(t);if(g)p.with_genres=g;const kw=kwIds(t);if(kw)p.with_keywords=kw;const wo=withoutIds(t);if(wo)p.without_genres=wo;
+    const dk=t==='movie'?'primary_release_date':'first_air_date';if(from)p[dk+'.gte']=from;if(to)p[dk+'.lte']=to;
+    reqs.push(api('/discover/'+t,p).then(d=>d.results.map(r=>({...r,media_type:t}))).catch(()=>[]));
+  }));
+  reqs.push(api(`/trending/${type==='all'?'all':type}/week`,{page:1}).then(d=>d.results.filter(r=>r.media_type!=='person').map(r=>({...r,media_type:r.media_type||type}))).catch(()=>[]));
+  const lists=await Promise.all(reqs);
+  // lomitetaan listat, ettei pakka ole pelkkiä elokuvia
+  const seenK=new Set(),mix=[];
+  for(let i=0;i<40;i++)lists.forEach(l=>{const it=l[i];if(it&&!seenK.has(lkey(it))&&localOk(it,type)&&(it.vote_average||0)>=6.3){seenK.add(lkey(it));mix.push(it)}});
+  const pv=await Promise.all(mix.map(it=>providers(it.media_type,it.id).catch(()=>({services:[]}))));
+  return mix.map((it,i)=>({it,s:pv[i].services.filter(s=>selected.has(s.id))})).filter(x=>x.s.length).slice(0,40)
+    .map(({it,s})=>({k:lkey(it),t:titleOf(it),p:it.poster_path,y:yearOf(it),r:it.vote_average,s:s.map(x=>x.id)}));
+}
+function stopPoll(){clearInterval(mPoll);mPoll=null}
+async function refreshRoom(){
+  if(!MATCH)return;
+  const r=await fetch('api/match/'+MATCH.code);const j=await r.json();
+  if(!r.ok){if(r.status===404){store.set('match',null);MATCH=null;stopPoll();if(view==='match')renderMatch(gen)}return}
+  mState=j;drawMatchSide();
+}
+function deckItem(d){const[t,id]=d.k.split(':');return{media_type:t,id:+id,title:t==='movie'?d.t:undefined,name:t==='tv'?d.t:undefined,poster_path:d.p,vote_average:d.r,vote_count:d.r?100:0,
+  release_date:t==='movie'&&d.y?d.y+'-01-01':undefined,first_air_date:t==='tv'&&d.y?d.y+'-01-01':undefined}}
+function svcDots(ids){return badges(ids.map(i=>ALIAS[i]).filter(Boolean))}
+function vote(k,v){
+  const mv=myVotes();mv[k]=v;store.set('mvotes:'+MATCH.code,mv);mQueue[k]=v;
+  clearTimeout(mSendT);mSendT=setTimeout(flushVotes,Object.keys(mQueue).length>=5?0:1200);
+  drawCard();
+}
+function flushVotes(){if(!MATCH||!Object.keys(mQueue).length)return;const votes=mQueue;mQueue={};
+  mPost('vote',{code:MATCH.code,member:MATCH.member,votes}).then(refreshRoom).catch(()=>Object.assign(mQueue,votes))}
+function drawCard(){
+  const box=$('#mCard');if(!box||!mState)return;
+  const mv=myVotes(),next=mState.deck.find(d=>!(d.k in mv)),done=mState.deck.filter(d=>d.k in mv).length;
+  $('#mProg').textContent=`${done}/${mState.deck.length}`;
+  if(!next){box.innerHTML=`<div class="swipe end"><p class="t">Pakka käyty läpi.</p><p class="note">Mätsit päivittyvät alle sitä mukaa, kun muut pyyhkivät.</p></div>`;return}
+  box.innerHTML=`<div class="swipe" id="mSw"><div class="pic">${next.p?`<img alt="" src="${IMG}w500${next.p}">`:''}<span class="stamp yes">Tykkään</span><span class="stamp no">Ohi</span></div>
+    <div class="b"><div class="m">${next.y} · ${next.k.startsWith('tv')?'Sarja':'Elokuva'}${next.r?` · TMDB ${f1(next.r)}`:''}</div><div class="t">${esc(next.t)}</div>${svcDots(next.s)}</div></div>
+    <div class="mbtns"><button class="mb no" id="mNo" aria-label="Ohi">✕</button><button class="link" id="mInfo">Tiedot</button><button class="mb yes" id="mYes" aria-label="Tykkään">♥</button></div>`;
+  $('#mNo').onclick=()=>vote(next.k,0);$('#mYes').onclick=()=>vote(next.k,1);$('#mInfo').onclick=()=>openDetail(deckItem(next));
+  // pyyhkäisy
+  const el=$('#mSw');let x0=null,dx=0;
+  el.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;el.setPointerCapture(e.pointerId);el.style.transition='none'});
+  el.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;el.classList.toggle('lyes',dx>40);el.classList.toggle('lno',dx<-40)});
+  const end=()=>{if(x0==null)return;x0=null;el.style.transition='';if(Math.abs(dx)>90){el.style.transform=`translateX(${dx>0?600:-600}px) rotate(${dx/8}deg)`;setTimeout(()=>vote(next.k,dx>0?1:0),180)}else{el.style.transform='';el.classList.remove('lyes','lno')}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
+function drawMatchSide(){
+  if(!mState||!$('#mMatches'))return;
+  $('#mMembers').innerHTML=mState.members.map(m=>`<span>${esc(m.name)} <span class="m">${m.done}/${mState.deck.length}</span></span>`).join('');
+  const all=mState.members.length;
+  $('#mMatches').innerHTML=mState.matches.length?mState.matches.map(x=>{const d=mState.deck.find(z=>z.k===x.k);if(!d)return'';
+    return `<button class="ev" data-k="${x.k}">${d.p?`<img alt="" loading="lazy" src="${IMG}w92${d.p}">`:'<span></span>'}<span><span class="t">${esc(d.t)}</span><span class="m">${x.who.length===all?'<em>Kaikki tykkäävät</em>':esc(x.who.join(', '))}</span>${svcDots(d.s)}</span></button>`}).join('')
+    :`<p class="note">${all<2?'Jaa koodi kaverille – mätsit näkyvät, kun teitä on vähintään kaksi.':'Ei vielä mätsejä. Jatka pyyhkimistä!'}</p>`;
+  $('#mMatches').querySelectorAll('.ev').forEach(b=>b.onclick=()=>openDetail(deckItem(mState.deck.find(z=>z.k===b.dataset.k))));
+}
+async function renderMatch(my){
+  const box=$('#extra');stopPoll();
+  if(!MATCH){
+    box.innerHTML=`<section class="planner"><h2 class="sec">Mätsäys</h2>
+      <p class="lead">Mitä katsotaan? Jokainen pyyhkii saman julistepakan läpi omalla puhelimellaan – ne, joista useampi tykkää, ovat mätsejä.</p>
+      <div class="mform"><input id="mName" placeholder="Nimesi" maxlength="20" value="${esc(store.get('mname',''))}">
+      <button class="btn" id="mNew">Aloita uusi mätsäys</button></div>
+      <p class="note">Pakka tehdään valituista palveluista ja suodattimista (${esc($('#fsum').textContent)}).</p>
+      <div class="mform"><input id="mCode" placeholder="Koodi, esim. K7PQX" maxlength="5" autocapitalize="characters"><button class="btn" id="mJoin">Liity</button></div>
+      <p class="note" id="mErr"></p></section>`;
+    const nm=()=>{const n=$('#mName').value.trim();store.set('mname',n);return n};
+    $('#mNew').onclick=async()=>{$('#mErr').textContent='Tehdään pakkaa…';try{const deck=await buildDeck();const r=await mPost('create',{deck,name:nm()});MATCH={code:r.code,member:r.member};store.set('match',MATCH);renderMatch(gen)}catch(e){$('#mErr').textContent=e.message}};
+    $('#mJoin').onclick=()=>joinMatch($('#mCode').value,nm()).catch(e=>$('#mErr').textContent=e.message);
+    return;
+  }
+  box.innerHTML=`<section class="mroom"><div class="mhead"><div><span class="m">Koodi</span><b class="code">${MATCH.code}</b></div>
+      <div class="row"><button class="btn" id="mShare">Kutsu</button><button class="link" id="mLeave">Lopeta</button></div></div>
+    <div class="mmem" id="mMembers"></div>
+    <div class="mgrid"><div><div class="m">Pakka <span id="mProg"></span></div><div id="mCard"><p class="m">Ladataan…</p></div></div>
+    <div><h2 class="sec">Mätsit</h2><div class="evs" id="mMatches"></div></div></div></section>`;
+  $('#mShare').onclick=async()=>{const url=matchLink(MATCH.code);try{if(navigator.share)await navigator.share({title:'Misä. – mätsätään!',text:`Mitä katsotaan? Liity koodilla ${MATCH.code}`,url});else{await navigator.clipboard.writeText(url);$('#mShare').textContent='Linkki kopioitu'}}catch(e){}};
+  $('#mLeave').onclick=()=>{flushVotes();store.set('match',null);MATCH=null;renderMatch(gen)};
+  await refreshRoom();if(my!==gen||!MATCH)return;
+  drawCard();mPoll=setInterval(()=>{if(view==='match'&&!document.hidden)refreshRoom()},5000);
+}
+async function joinMatch(code,nm){
+  code=String(code||'').trim().toUpperCase();
+  const r=await mPost('join',{code,name:nm||store.get('mname','')});
+  MATCH={code,member:r.member};store.set('match',MATCH);view='match';store.set('view',view);renderViews();load();
+}
+
+// ---- Ilmoitukset (Web Push) ----
+const VAPID_PUBLIC='BKyO1lElFPZ1umnu5jhV5h1LV7Zoje563RbIh2FrIr5cjm7xZJnX9tMHHnOjzsYVpyQTi0_ElSX9RYxAcAGvBYA';
+const pushOk=PROXY&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let swReg=null;
+if(PROXY&&'serviceWorker' in navigator)navigator.serviceWorker.register('/tv/sw.js',{scope:'/tv/'}).then(r=>swReg=r).catch(()=>{});
+const pushId=()=>store.get('pushId',null);
+const postJ=(p,b)=>fetch('api/push/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+let syncT;
+function syncList(){if(!pushId())return;clearTimeout(syncT);syncT=setTimeout(()=>postJ('list',{id:pushId(),list:Object.keys(LIST)}).then(r=>{if(r.error==='unknown')store.set('pushId',null)}).catch(()=>{}),800)}
+async function enablePush(){
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted')throw new Error(perm==='denied'?'Ilmoitukset on estetty selaimen asetuksista.':'Lupaa ei annettu.');
+  const reg=swReg||await navigator.serviceWorker.ready;
+  const key=Uint8Array.from(atob(VAPID_PUBLIC.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+  const r=await postJ('subscribe',{sub:sub.toJSON(),list:Object.keys(LIST)});
+  if(!r.id)throw new Error(r.error||'Tallennus epäonnistui');
+  store.set('pushId',r.id);return r.id;
+}
+async function disablePush(){
+  const id=pushId();store.set('pushId',null);
+  try{const reg=swReg||await navigator.serviceWorker.ready;const s=await reg.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(e){}
+  if(id)postJ('unsubscribe',{id}).catch(()=>{});
+}
+function pushBox(){
+  const el=document.createElement('section');el.className='planner pushbox';
+  const draw=(msg='')=>{
+    let inner;
+    if(!PROXY)inner='<p class="note">Ilmoitukset toimivat vain osoitteessa hupari.net/tv.</p>';
+    else if(isIOS&&!standalone)inner=`<p class="lead">Saat ilmoituksen, kun listasi sarjaan tulee uusi jakso tai elokuva saapuu palveluun.</p>
+      <p class="note">iPhonessa: avaa sivu Safarissa → Jaa → <b>Lisää Koti-valikkoon</b>, avaa Misä. kotivalikosta ja tule tähän takaisin.</p>`;
+    else if(!pushOk)inner='<p class="note">Tämä selain ei tue ilmoituksia.</p>';
+    else if(pushId())inner=`<p class="lead">Ilmoitukset ovat päällä. Kerron, kun listasi sarjaan tulee uusi jakso tai elokuva saapuu palveluun (tarkistus joka aamu).</p>
+      <div class="row"><button class="btn" id="pTest">Lähetä testi-ilmoitus</button><button class="link" id="pOff">Poista käytöstä</button></div>`;
+    else inner=`<p class="lead">Haluatko ilmoituksen, kun listasi sarjaan tulee uusi jakso tai elokuva saapuu palveluun?</p>
+      <div class="row"><button class="btn" id="pOn">Ota ilmoitukset käyttöön</button></div>`;
+    el.innerHTML=`<h2 class="sec">Ilmoitukset</h2>${inner}${msg?`<p class="note">${esc(msg)}</p>`:''}`;
+    el.querySelector('#pOn')?.addEventListener('click',()=>enablePush().then(()=>draw('Valmista!')).catch(e=>draw(e.message)));
+    el.querySelector('#pOff')?.addEventListener('click',()=>disablePush().then(()=>draw('Ilmoitukset poistettu.')));
+    el.querySelector('#pTest')?.addEventListener('click',()=>postJ('test',{id:pushId()}).then(r=>draw(r.ok?'Testi lähetetty – ilmoituksen pitäisi näkyä hetken päästä.':r.error==='unknown'?(store.set('pushId',null),'Tilaus oli vanhentunut, ota ilmoitukset uudelleen käyttöön.'):'Lähetys epäonnistui ('+(r.status||r.error)+').')).catch(e=>draw(e.message)));
+  };
+  draw();return el;
+}
+
+// ---- Katsottu-seuranta: sarjoista viimeisin katsottu jakso, elokuvista katsottu-merkintä ----
+let WATCHED=store.get('watched',{}); // "tv:1": {s,e,at} | "movie:2": {at}
+const epBefore=(s,e,w)=>w&&(s<w.s||(s===w.s&&e<=w.e)); // onko jakso katsottu
+function setWatched(k,val){
+  if(val)WATCHED[k]={...val,at:Date.now()};else WATCHED[k]={del:true,at:Date.now()};
+  store.set('watched',WATCHED);syncSoon();
+}
+const watchedOf=k=>WATCHED[k]&&!WATCHED[k].del?WATCHED[k]:null;
+// Jatka katsomista: aloitetut sarjat (katsottu-merkintä) ja seuraava katsomaton jakso
+async function continueItems(){
+  const ks=Object.keys(WATCHED).filter(k=>k.startsWith('tv:')&&watchedOf(k));
+  const now=today();
+  const out=await Promise.all(ks.map(async k=>{
+    const w=watchedOf(k),id=+k.split(':')[1];
+    try{
+      const d=await upcoming(id);const late=d.networks.some(n=>US_EVENING.has(n))&&!d.networks.some(n=>GLOBAL_STREAM.has(n));
+      const eps=d.episodes.map(e=>({...e,fi:late?addDays(e.air,1):e.air}));
+      const next=eps.find(e=>!epBefore(e.s,e.n,w));
+      const it={media_type:'tv',id,name:d.name,poster_path:d.poster};
+      if(!next)return {it,w,text:d.status==='Ended'||d.status==='Canceled'?'Sarja on päättynyt':'Ajan tasalla',ready:false,sort:'9'};
+      const ready=next.fi<=now;
+      return {it,w,next,ready,sort:ready?'0'+next.fi:'1'+next.fi,
+        text:ready?`Seuraavana K${next.s} J${next.n}${next.name&&!/^Jakso \d+$/.test(next.name)?' · '+next.name:''}`:`K${next.s} J${next.n} tulee ${fiDay(next.fi)}`};
+    }catch(e){return null}
+  }));
+  return out.filter(Boolean).sort((a,b)=>a.sort.localeCompare(b.sort));
+}
+async function renderContinue(){
+  const box=$('#cont');if(!box)return;
+  const q=$('#q').value.trim();
+  if(q||!BROWSE.includes(view)){box.classList.add('hidden');return}
+  const items=await continueItems();
+  if(!items.length||$('#q').value.trim()||!BROWSE.includes(view)){box.classList.add('hidden');return}
+  box.classList.remove('hidden');
+  box.innerHTML=`<h2 class="sec">Jatka katsomista</h2><div class="crow">${items.map((x,i)=>`<button class="cont${x.ready?' ready':''}" data-i="${i}">${x.it.poster_path?`<img alt="" loading="lazy" src="${IMG}w154${x.it.poster_path}">`:'<span></span>'}<span class="t">${esc(x.it.name)}</span><span class="m">${esc(x.text)}</span></button>`).join('')}</div>`;
+  box.querySelectorAll('.cont').forEach(b=>b.onclick=()=>openDetail(items[+b.dataset.i].it));
+}
+
+// ---- Synkka: sama lista ja katsotut kaikilla laitteilla (koodi, ei tiliä) ----
+let syncT2=null,syncing=false;
+const syncCode=()=>store.get('syncCode',null);
+function syncSoon(){if(!syncCode())return;clearTimeout(syncT2);syncT2=setTimeout(doSync,1200)}
+async function doSync(create){
+  if(syncing)return;syncing=true;
+  try{
+    const r=await fetch('api/sync',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({code:create?null:syncCode(),list:LIST,removed:store.get('removed',{}),watched:WATCHED})});
+    const j=await r.json();
+    if(!r.ok){if(r.status===404){store.set('syncCode',null)}throw new Error(j.error||r.status)}
+    store.set('syncCode',j.code);
+    const before=JSON.stringify([Object.keys(LIST).sort(),WATCHED]);
+    LIST=j.list;store.set('list',LIST);store.set('removed',j.removed);WATCHED=j.watched;store.set('watched',WATCHED);
+    if(JSON.stringify([Object.keys(LIST).sort(),WATCHED])!==before){renderViews();syncList();
+      document.querySelectorAll('[data-heart]').forEach(b=>setHeart(b,!!LIST[b.dataset.heart]));
+      if(view==='list'||view==='calendar')load();renderContinue()}
+    return j.code;
+  }finally{syncing=false}
+}
+function syncBox(){
+  const el=document.createElement('section');el.className='planner';
+  const draw=(msg='')=>{
+    const c=syncCode();
+    el.innerHTML=`<h2 class="sec">Samat tiedot kaikilla laitteilla</h2>${c?
+      `<p class="lead">Synkkakoodi <b class="code">${c}</b>. Lista ja katsotut päivittyvät kaikille laitteille, joilla tämä koodi on käytössä.</p>
+       <div class="row"><button class="btn" id="sShare">Jaa linkki toiselle laitteelle</button><button class="link" id="sOff">Lopeta synkka tällä laitteella</button></div>`:
+      `<p class="lead">Lista ja katsotut ovat nyt vain tämän selaimen muistissa. Synkkakoodilla puhelin, kone ja vaikka puoliso käyttävät samaa listaa.</p>
+       <div class="row"><button class="btn" id="sNew">Luo synkkakoodi</button></div>
+       <div class="mform"><input id="sCode" placeholder="Onko jo koodi? esim. K7PQX2MA" maxlength="8" autocapitalize="characters"><button class="btn" id="sJoin">Yhdistä</button></div>`}
+      ${msg?`<p class="note">${esc(msg)}</p>`:''}`;
+    el.querySelector('#sNew')?.addEventListener('click',()=>doSync(true).then(()=>draw('Koodi luotu – jaa linkki toiselle laitteelle.')).catch(e=>draw(e.message)));
+    el.querySelector('#sJoin')?.addEventListener('click',()=>{store.set('syncCode',el.querySelector('#sCode').value.trim().toUpperCase());doSync().then(()=>draw('Yhdistetty! Listat yhdistettiin.')).catch(e=>{store.set('syncCode',null);draw(e.message)})});
+    el.querySelector('#sOff')?.addEventListener('click',()=>{store.set('syncCode',null);draw('Synkka lopetettu tällä laitteella. Lista jäi tänne.')});
+    el.querySelector('#sShare')?.addEventListener('click',async()=>{const url=`${location.origin}/tv/?sync=${syncCode()}`;try{if(navigator.share)await navigator.share({title:'Misä. – oma lista',url});else{await navigator.clipboard.writeText(url);draw('Linkki kopioitu.')}}catch(e){}});
+  };
+  draw();return el;
+}
+
+// ---- Mitä katsotaan tänään? ----
+const MOODS=[
+  {k:'kevyt',name:'Kevyt & hauska',movie:[35],tv:[35],not:[18,36,10752,27,53,80,10762,10751]},
+  {k:'jannittava',name:'Jännittävä',movie:[53,80,9648],tv:[80,9648]},
+  {k:'tunteikas',name:'Tunteikas',movie:[18,10749],tv:[18]},
+  {k:'toiminta',name:'Toiminta',movie:[28,12],tv:[10759]},
+  {k:'scifi',name:'Scifi & fantasia',movie:[878,14],tv:[10765]},
+  {k:'kauhu',name:'Kauhu',movie:[27],tv:[9648]},
+];
+const TIMES=[{k:'film',name:'Leffa alle 2 h'},{k:'long',name:'Pitkä leffa'},{k:'eps',name:'Pari jaksoa'},{k:'any',name:'Mitä vain'}];
+let tTime='any',tMood='';
+function openTonight(){
+  const d=$('#todayDlg');
+  const draw=()=>{d.innerHTML=`<div class="bar"><span style="opacity:1">Mitä katsotaan tänään?</span><button class="x" id="tClose" aria-label="Sulje">×</button></div>
+    <div class="tonight"><p class="m">Aikaa</p><div class="chips">${TIMES.map(t=>`<button class="chip2" data-t="${t.k}" aria-pressed="${tTime===t.k}">${t.name}</button>`).join('')}</div>
+    <p class="m">Fiilis</p><div class="chips">${MOODS.map(m=>`<button class="chip2" data-m="${m.k}" aria-pressed="${tMood===m.k}">${m.name}</button>`).join('')}</div>
+    <button class="btn big" id="tGo">Ehdota</button><div id="tOut"></div></div>`;
+    $('#tClose').onclick=()=>d.close();
+    d.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tTime=b.dataset.t;draw()});
+    d.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{tMood=tMood===b.dataset.m?'':b.dataset.m;draw()});
+    $('#tGo').onclick=suggest;
+  };
+  draw();if(!d.open)d.showModal();
+}
+async function suggest(){
+  const out=$('#tOut');out.innerHTML='<p class="m">Mietitään…</p>';
+  const mood=MOODS.find(m=>m.k===tMood),types=tTime==='eps'?['tv']:tTime==='film'||tTime==='long'?['movie']:['movie','tv'];
+  const ps=[...selected].join('|');
+  const pools=await Promise.all(types.map(t=>api('/discover/'+t,{watch_region:'FI',with_watch_providers:ps,with_watch_monetization_types:'flatrate|free|ads',
+    sort_by:'popularity.desc','vote_count.gte':t==='movie'?400:150,'vote_average.gte':7,...(mood?{with_genres:mood[t].join('|')}:{}),
+    ...(mood?.not?{without_genres:mood.not.join(',')}:{}),page:1+Math.floor(Math.random()*2)})
+    .then(d=>d.results.map(r=>({...r,media_type:t}))).catch(()=>[])));
+  const mine=listItems().filter(it=>types.includes(it.media_type)&&!(it.media_type==='movie'&&watchedOf(lkey(it))))
+    .filter(it=>!mood||((it.genre_ids||[]).some(g=>mood[it.media_type].includes(g))&&!(it.genre_ids||[]).some(g=>(mood.not||[]).includes(g))));
+  const cand=new Map();[...mine.map(x=>({...x,_mine:true})),...pools.flat()].forEach(x=>{if(!cand.has(lkey(x)))cand.set(lkey(x),x)});
+  let list=[...cand.values()].filter(x=>!(x.media_type==='movie'&&watchedOf(lkey(x))));
+  const ok=await Promise.all(list.map(onStream));list=list.filter((_,i)=>ok[i]);
+  // kesto: elokuvien pituus tarkistetaan
+  const scored=list.map(x=>({x,score:(x._mine?3:0)+(x.vote_average||6.5)/2+Math.random()*1.5})).sort((a,b)=>b.score-a.score).slice(0,14);
+  const det=await Promise.all(scored.map(({x})=>x.media_type==='movie'?api(`/movie/${x.id}`).catch(()=>null):Promise.resolve(null)));
+  const picks=[];
+  scored.forEach(({x},i)=>{const rt=det[i]?.runtime||0;x._rt=rt;
+    if(tTime==='film'&&rt&&rt>120)return;if(tTime==='long'&&rt&&rt<=120)return;if(picks.length<3)picks.push(x)});
+  if(!picks.length){out.innerHTML='<p class="none">Ei sopivaa juuri nyt – kokeile toista fiilistä tai aikaa.</p>';return}
+  const pv=await Promise.all(picks.map(x=>providers(x.media_type,x.id)));
+  out.innerHTML=`<div class="evs">${picks.map((x,i)=>{const c=watchedOf(lkey(x));const why=[x._mine?'Listallasi':'',x.media_type==='movie'&&x._rt?`${Math.floor(x._rt/60)} h${x._rt%60?' '+x._rt%60+' min':''}`:'',
+      x.media_type==='tv'&&c?`Jatka: K${c.s} J${c.e+1}`:'',x.vote_average?`TMDB ${f1(x.vote_average)}`:''].filter(Boolean).join(' · ');
+    return `<button class="ev" data-i="${i}">${x.poster_path?`<img alt="" src="${IMG}w154${x.poster_path}">`:'<span></span>'}<span><span class="t">${esc(titleOf(x))}</span><span class="m">${yearOf(x)} · ${x.media_type==='tv'?'Sarja':'Elokuva'}</span><span class="m">${esc(why)}</span>${badges(pv[i].services.filter(s=>selected.has(s.id)))}</span></button>`}).join('')}</div>
+    <button class="link" id="tAgain">Ehdota muita</button>`;
+  out.querySelectorAll('.ev').forEach(b=>b.onclick=()=>{$('#todayDlg').close();openDetail(picks[+b.dataset.i])});
+  $('#tAgain').onclick=suggest;
+}
+
+// ---- Uutta Suomessa: palvelimen yöllisen seurannan havaitsemat saapumiset ja poistumiset ----
+async function renderFeed(my){
+  const box=$('#extra');box.innerHTML='<p class="m">Haetaan…</p>';
+  let d;try{d=await (await fetch('api/feed')).json()}catch(e){box.innerHTML='<p class="none">Syötettä ei saatu.</p>';return}
+  if(my!==gen)return;
+  const ev=(d.events||[]).filter(e=>e.kind==='arrive'?selected.has(SERVICES.find(s=>s.name===e.svc)?.id):true);
+  const since=d.since?fiDay(d.since):null;
+  if(!ev.length){box.innerHTML=`<div class="empty"><p class="t">Ei vielä muutoksia.</p><p class="note">Misä. tarkistaa joka aamu suosituimpien elokuvien ja sarjojen sekä kaikkien listoilla olevien saatavuuden ja kertoo tässä, mitä on saapunut palveluihin ja mitä poistunut.${since?` Seuranta alkoi ${since}`:' Ensimmäiset muutokset näkyvät, kun seurantaa on tehty pari päivää.'}</p></div>`;return}
+  const groups={};ev.forEach(e=>(groups[e.date]=groups[e.date]||[]).push(e));
+  const now=today();
+  box.innerHTML=Object.entries(groups).map(([dd,list])=>`<div class="day${dd===now?' today':''}"><div class="dd"><b>${dd===now?'Tänään':dd===addDays(now,-1)?'Eilen':fiDay(dd).split(' ')[0]}</b><span>${fiDay(dd).split(' ').slice(1).join(' ')}</span></div><div class="evs">${
+    list.map((e,i)=>{const s=SERVICES.find(x=>x.name===e.svc);return `<button class="ev" data-k="${dd}:${i}">${e.poster?`<img alt="" loading="lazy" src="${IMG}w92${e.poster}">`:'<span></span>'}<span><span class="t">${esc(e.title)}</span><span class="m">${e.kind==='arrive'?'<em>Saapui</em>':'Poistui'} · <span class="prv" style="display:inline-flex"><span style="--c:${s?.color||'#888'}"><i></i>${esc(e.svc)}</span></span></span></span></button>`}).join('')}</div></div>`).join('');
+  box.querySelectorAll('.ev').forEach(b=>{const [dd,i]=b.dataset.k.split(/:(?=\d+$)/),e=groups[dd][+i],[t,id]=e.key.split(':');
+    b.onclick=()=>openDetail({media_type:t,id:+id,title:t==='movie'?e.title:undefined,name:t==='tv'?e.title:undefined,poster_path:e.poster})});
+}
+
+
+const RANK_NOTE={hot:'Viikon puhutuimmat · arvio vähintään 7',popular:'Suosituimmat palveluissasi juuri nyt',top:'Parhaiten arvostellut palveluissasi · painotettu äänimäärällä'};
+let total=1,seen=new Set(),topPool=null;
+async function load(reset=true){
+  if(!KEY){showKey();return}
+  const my=++gen,st=t=>{if(my===gen)setStatus(t)};
+  if(reset){page=1;total=1;seen=new Set();$('#grid').innerHTML='';lastItems=[]}
+  const q=$('#q').value.trim(),type=$('#type').value;
+  const ids=[...selected];
+  updSummary();
+  const epView=!q&&view==='episodes',calView=!q&&(view==='calendar'||view==='new'||view==='match'),listView=!q&&view==='list';
+  if(view!=='match'||q)stopPoll();
+  $('#eps').classList.toggle('hidden',!epView);$('#extra').classList.toggle('hidden',!(calView||listView));
+  document.body.classList.toggle('searching',!!q);if(q||!BROWSE.includes(view))$('#cont').classList.add('hidden');
+$('#qx').classList.toggle('hidden',!q);
+  $('#grid').classList.toggle('hidden',epView||calView);$('#rankNote').classList.toggle('hidden',!!q||!RANK_NOTE[view]);$('#gridTitle').classList.toggle('hidden',!q);
+  if(epView||calView||listView)$('#more').classList.add('hidden');
+  try{
+    let items=[];
+    if(q){
+      // haku ei käytä lajityyppi- ja aikakausisuodattimia (piilossa haun aikana), jotta kaikki löytyy
+      mode='search';$('#gridTitle').innerHTML=`Haku: <em>${esc(q)}</em> <button class="link" id="qclear">Tyhjennä ✕</button>`;$('#qclear').onclick=clearSearch;st('Haetaan…');
+      const d=await api('/search/multi',{query:q,page,include_adult:false});
+      items=d.results.filter(r=>r.media_type==='movie'||r.media_type==='tv');total=d.total_pages;
+      st(items.length||lastItems.length?'':'Ei osumia.');
+    }else if(view==='calendar'){st('');await renderCalendar(my);return}
+    else if(view==='new'){st('');await renderFeed(my);return}
+    else if(view==='match'){st('');await renderMatch(my);if(pendingCode&&!MATCH&&$('#mCode')){$('#mCode').value=pendingCode;$('#mName').focus()}return}
+    else if(view==='list'){st('');await renderList(my);return}
+    else if(!ids.length&&!isBuy()&&view!=='episodes'){st('Valitse vähintään yksi palvelu.');return}
+    else if(view==='episodes'){
+      st(type==='movie'?'Huippujaksot koskevat vain sarjoja – valitse "Sarjat" tai "Elokuvat ja sarjat".':'');
+      if(type!=='movie')await loadEpisodes(my);
+      return;
+    }
+    else if(view==='hot'){
+      mode='hot';st('Haetaan tämän viikon trendejä…');
+      const tt=type==='all'?'all':type;let tries=0;
+      while(items.length<12&&tries<6&&page<=total){
+        const d=await api(`/trending/${tt}/week`,{page});total=Math.min(d.total_pages,25);
+        const batch=d.results.map(r=>({...r,media_type:r.media_type||tt}))
+          .filter(r=>(r.media_type==='movie'||r.media_type==='tv')&&!seen.has(r.media_type+r.id)&&localOk(r,type)&&wellRated(r));
+        const ok=await Promise.all(batch.map(mineKw));
+        if(my!==gen)return;
+        batch.forEach((it,i)=>{const k=it.media_type+it.id;if(ok[i]&&!seen.has(k)){seen.add(k);items.push(it)}}); // TMDB:n sivut menevät päällekkäin
+        tries++;if(items.length<12&&page<total)page++;else break;
+      }
+      st('');
+    }else if(view==='top'){
+      // Parhaat: TMDB:n keskiarvo suosii uusia sarjoja, joilla on vähän (fanien) ääniä, joten järjestys on painotettu
+      // äänimäärällä (IMDb Top 250 -kaava): WR = v/(v+m)·R + m/(v+m)·C. Ehdokkaat haetaan kerralla ja sivutetaan itse.
+      mode='top';
+      if(reset||!topPool){
+        st('Ladataan…');
+        const types=(type==='all'?(isBuy()?['movie']:['movie','tv']):[type]).filter(t=>genreIds(t)!==null);
+        if(!types.length){st('Valittu lajityyppi ei koske tätä tyyppiä.');return}
+        const ps=ids.join('|'),{from,to}=eraRange(),reqs=[];
+        types.forEach(t=>[['vote_average.desc',1],['vote_average.desc',2],['vote_average.desc',3],['vote_count.desc',1],['vote_count.desc',2]].forEach(([sort,pg])=>{
+          const p={watch_region:'FI',with_watch_providers:isBuy()?STORES:ps,with_watch_monetization_types:isBuy()?'rent|buy':'flatrate|free|ads',page:pg,sort_by:sort,
+            'vote_count.gte':t==='movie'?300:150};
+          const g=genreIds(t);if(g)p.with_genres=g;const kw=kwIds(t);if(kw)p.with_keywords=kw;const wo=withoutIds(t);if(wo)p.without_genres=wo;
+          const dk=t==='movie'?'primary_release_date':'first_air_date';if(from)p[dk+'.gte']=from;if(to)p[dk+'.lte']=to;
+          reqs.push(api('/discover/'+t,p).then(d=>d.results.map(r=>({...r,media_type:t}))).catch(()=>[]));
+        }));
+        const m=new Map();(await Promise.all(reqs)).flat().forEach(r=>m.set(r.media_type+r.id,r));
+        let pool=[...m.values()];
+        const ok=await Promise.all(pool.map(curGenre()?.test?mineKw:onMine));
+        if(my!==gen)return;
+        const C=6.8,M={movie:3000,tv:1500};
+        topPool=pool.filter((_,i)=>ok[i]).map(r=>{const v=r.vote_count||0,mm=M[r.media_type];return {...r,_wr:v/(v+mm)*(r.vote_average||0)+mm/(v+mm)*C}})
+          .sort((a,b)=>b._wr-a._wr);
+      }
+      const start=lastItems.length;items=topPool.slice(start,start+12);
+      page=Math.ceil((start+items.length)/12);total=Math.ceil(topPool.length/12);
+      st('');
+    }else{
+      mode='discover';
+      
+      st('Ladataan…');
+      // vuokrattavat ovat lähes aina elokuvia
+      const types=(type==='all'?(isBuy()?['movie']:['movie','tv']):[type]).filter(t=>genreIds(t)!==null);
+      if(!types.length){st('Valittu lajityyppi ei koske tätä tyyppiä.');return}
+      const ps=ids.join('|'),{from,to}=eraRange();
+      // TMDB discover also matches rent/buy offers (e.g. Viaplay Store uses the same id as Viaplay),
+      // so every result is re-checked against the title's own FI streaming offers.
+      let tries=0;
+      while(items.length<12&&tries<5&&page<=total){
+        const res=await Promise.all(types.map(t=>{
+          const p={watch_region:'FI',with_watch_providers:isBuy()?STORES:ps,with_watch_monetization_types:isBuy()?'rent|buy':'flatrate|free|ads',page,
+            sort_by:view==='top'?'vote_average.desc':'popularity.desc'};
+          if(view==='top')p['vote_count.gte']=t==='movie'?800:250;
+          const g=genreIds(t);if(g)p.with_genres=g;
+          const kw=kwIds(t);if(kw)p.with_keywords=kw;
+          const wo=withoutIds(t);if(wo)p.without_genres=wo;
+          const dk=t==='movie'?'primary_release_date':'first_air_date';
+          if(from)p[dk+'.gte']=from;if(to)p[dk+'.lte']=to;
+          return api('/discover/'+t,p).then(d=>({t,d}));
+        }));
+        let batch=[];total=1;
+        res.forEach(({t,d})=>{total=Math.max(total,d.total_pages);batch.push(...d.results.map(r=>({...r,media_type:t})))});
+        batch=batch.filter(r=>!seen.has(r.media_type+r.id));
+        const ok=await Promise.all(batch.map(curGenre()?.test?mineKw:onMine));
+        if(my!==gen)return;
+        batch.forEach((it,i)=>{const k=it.media_type+it.id;if(ok[i]&&!seen.has(k)){seen.add(k);items.push(it)}}); // TMDB:n sivut menevät päällekkäin
+        tries++;if(items.length<12&&page<total)page++;else break;
+      }
+      items.sort(view==='top'?(a,b)=>b.vote_average-a.vote_average:(a,b)=>b.popularity-a.popularity);
+      st('');
+    }
+    if(my!==gen)return; // a newer search/filter replaced this one
+    // järjestysnumero näkymän omassa listassa (1, 2, 3…), haussa ei numeroita
+    items.forEach((it,i)=>{seen.add(it.media_type+it.id);if(!q)it._rank=lastItems.length+i+1;$('#grid').appendChild(card(it))});lastItems.push(...items);
+    if(!q)$('#rankNote').textContent=RANK_NOTE[view]||'';
+    if(reset)renderContinue();
+    $('#more').classList.toggle('hidden',page>=total);
+    if(!lastItems.length)st('Ei tuloksia – kokeile väljempiä suodattimia.');
+  }catch(e){if(my===gen)st('Virhe: '+e.message)}
+}
+
+// Huippujaksot: trendaavien ja suosittujen sarjojen (valituissa palveluissa) viime 30 päivän jaksot,
+// joiden arvio on korkea tai selvästi kauden keskiarvon yläpuolella. IMDb ensisijainen, TMDB jos ääniä riittää.
+const epCache={};
+function episodes(id,season){const k=id+':'+(season||'');return epCache[k]||(epCache[k]=fetch(`api/x/episodes/${id}?v=2${season?'&season='+season:''}`).then(r=>{if(!r.ok)throw new Error('Virhe '+r.status);return r.json()}))}
+const epScore=e=>e.imdb!=null?{v:e.imdb,src:'IMDb'}:(e.tmdb&&e.tmdb.votes>=10?{v:e.tmdb.rating,src:'TMDB'}:null);
+async function loadEpisodes(my){
+  const g=$('#epsGrid');g.innerHTML='<span class="m">Etsitään…</span>';
+  if(!PROXY){g.innerHTML='<span class="m">Huippujaksot toimivat vain verkkoversiossa.</span>';return}
+  try{
+    const ps=[...selected].join('|');
+    const dq=page=>api('/discover/tv',{watch_region:'FI',with_watch_providers:ps,with_watch_monetization_types:'flatrate|free|ads',sort_by:'popularity.desc',page});
+    const lists=await Promise.all([1,2,3].map(page=>api('/trending/tv/week',{page})).concat([1,2].map(dq)));
+    const m=new Map();lists.flatMap(l=>l.results).forEach(r=>{if(!m.has(r.id))m.set(r.id,{...r,media_type:'tv'})});
+    // vain lajityyppi: aikakausi ei sovi jaksoihin (vanhankin sarjan uusi jakso kelpaa)
+    const g0=genreIds('tv');if(g0===null){g.innerHTML='<span class="m">Valittu lajityyppi ei koske sarjoja.</span>';return}
+    const wo=withoutIds('tv');
+    let shows=[...m.values()].filter(r=>(!g0||g0.split('|').some(id=>(r.genre_ids||[]).includes(+id)))&&!(wo&&wo.split(',').some(id=>(r.genre_ids||[]).includes(+id))));
+    const ok=await Promise.all(shows.map(it=>kwOk(it).then(k=>k&&onStream(it))));shows=shows.filter((_,i)=>ok[i]).slice(0,40);
+    const lim=daysAgo(30),now=today();
+    const res=await Promise.all(shows.map(s=>episodes(s.id).then(d=>({s,d})).catch(()=>null)));
+    if(my!==gen)return;
+    const hits=[];
+    res.filter(Boolean).forEach(({s,d})=>{
+      const aired=d.episodes.filter(e=>e.air&&e.air<=now);
+      const sc=aired.map(epScore).filter(Boolean),avg=sc.length?sc.reduce((a,b)=>a+b.v,0)/sc.length:null;
+      aired.filter(e=>e.air>=lim).forEach(e=>{const x=epScore(e);if(!x)return;
+        if(x.v>=8.3||(x.v>=7.5&&avg!=null&&sc.length>=3&&x.v>=avg+0.5))hits.push({s,d,e,x,avg,n:sc.length})});
+    });
+    hits.sort((a,b)=>b.x.v-a.x.v);
+    const one=new Set(),top=hits.filter(h=>!one.has(h.s.id)&&one.add(h.s.id)); // paras jakso per sarja
+    if(!hits.length){g.innerHTML=`<span class="m">Juuri nyt ei löytynyt erityisen kehuttuja uusia jaksoja.${omdbOn===false?' (IMDb-jaksoarviot puuttuvat vielä, joten mukana ovat vain TMDB:n arviot.)':''}</span>`;return}
+    g.innerHTML='';
+    top.slice(0,24).forEach(({s,d,e,x,avg,n})=>{
+      const el=document.createElement('div');el.className='card ep';const still=e.still||s.backdrop_path;
+      el.innerHTML=`<div class="pic">${still?`<img loading="lazy" alt="" src="${IMG+'w500'+still}">`:''}<span class="score">${f1(x.v)}<small>${x.src}</small></span></div><div class="b">
+        <div class="m">Kausi ${d.season} · Jakso ${e.n} · ${new Date(e.air).toLocaleDateString('fi-FI')}${e.type==='finale'?' · päätösjakso':''}</div>
+        <div class="t">${esc(s.name)}</div>${e.name&&!/^Jakso \d+$/.test(e.name)?`<div class="en">${esc(e.name)}</div>`:''}
+        ${avg!=null&&n>=3?`<div class="m">Kauden keskiarvo ${f1(avg)}</div>`:''}<div class="pv"></div></div>`;
+      el.onclick=()=>openDetail(s,d.season);
+      providers('tv',s.id).then(p=>{el.querySelector('.pv').outerHTML=badges(p.services.filter(z=>selected.has(z.id)))});
+      g.appendChild(el);
+    });
+  }catch(e){if(my===gen)g.innerHTML=`<span class="m">Jaksoja ei saatu: ${esc(e.message)}</span>`}
+}
+
+async function openDetail(it,season){
+  const d=$('#dlg');const type=it.media_type;
+  const orig=it.original_title||it.original_name||titleOf(it);
+  d.innerHTML=`<div class="bar"><span>${esc(titleOf(it))}</span><button class="x" id="close" aria-label="Sulje">×</button></div><div class="dlg"><div>${it.poster_path?`<img alt="" src="${IMG+'w342'+it.poster_path}">`:''}</div><div>
+   <div class="top"><h2>${esc(titleOf(it))} <span>${yearOf(it)}</span></h2></div>
+   <div class="ratrow" id="rat">${ratHtml(null,it)}</div>
+   <p id="ov">${esc(it.overview||'…')}</p><div id="pv">Haetaan saatavuutta…</div></div>
+   ${type==='tv'&&PROXY?'<div class="epl" id="epl"><h3>Jaksot</h3><span class="m">Ladataan…</span></div>':''}
+   <div class="recs"><h3>Jos pidit tästä</h3><label class="note"><input type="checkbox" id="onlyMine" ${store.get('onlyMine',true)?'checked':''}> Näytä vain valituissa palveluissa olevat</label><div class="grid" id="recs"><span class="m">Ladataan…</span></div></div></div>`;
+  d.querySelector('.bar').insertBefore(heartBtn(it,'x hx'),$('#close'));
+  if(!it.overview)api(`/${type}/${it.id}`).then(x=>{Object.assign(it,{overview:x.overview,genre_ids:(x.genres||[]).map(g=>g.id),vote_average:x.vote_average,vote_count:x.vote_count,
+    release_date:x.release_date,first_air_date:x.first_air_date,original_title:x.original_title,original_name:x.original_name,backdrop_path:x.backdrop_path});
+    if($('#ov'))$('#ov').textContent=x.overview||'Ei kuvausta.'}).catch(()=>{if($('#ov'))$('#ov').textContent='Ei kuvausta.'});
+  d.classList.remove('scrolled');d.showModal();d.scrollTop=0;$('#close').onclick=()=>d.close();
+  const rtLink=`https://www.rottentomatoes.com/search?search=${encodeURIComponent(orig)}`;
+  ratings(type,it.id).then(r=>{if(!$('#rat'))return;
+    const imdbLink=r?.imdbId?`https://www.imdb.com/title/${r.imdbId}/`:`https://www.imdb.com/find/?q=${encodeURIComponent(orig)}`;
+    $('#rat').innerHTML=`${ratHtml(r,it,true)}
+      <a class="link" href="${imdbLink}" target="_blank" rel="noopener">IMDb ↗</a><a class="link" href="${rtLink}" target="_blank" rel="noopener">Rotten Tomatoes ↗</a>`;
+    if(type==='movie'){const wb=document.createElement('button');const k=lkey(it);
+      const upd=()=>{const on=!!watchedOf(k);wb.className='wbtn'+(on?' on':'');wb.textContent=on?'✓ Katsottu':'Merkitse katsotuksi'};
+      wb.onclick=()=>{setWatched(k,watchedOf(k)?null:{s:0,e:0});upd()};upd();$('#rat').appendChild(wb)}});
+  if(type==='tv'&&PROXY)renderEpisodeList(it.id,season);
+  const k=type+':'+it.id;
+  delete provCache[k];
+  providers(type,it.id).then(p=>{
+    const c=checked[k];
+    $('#pv').innerHTML=`<div class="prov"><strong>Katsottavissa Suomessa</strong>${badges(p.services)}
+      ${p.other.length?`<span class="note">Myös: ${esc(p.other.join(', '))}</span>`:''}
+      ${p.rent.length||p.buy.length?`<strong style="margin-top:8px">Vuokraa tai osta</strong>
+        ${p.rent.length?`<div class="prv store"><span>Vuokraa:</span>${p.rent.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`:''}
+        ${p.buy.length?`<div class="prv store"><span>Osta:</span>${p.buy.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`:''}`:''}
+      <span class="note">Tarkistettu ${fmtDate(c.at)}${c.changedAt?` · tieto muuttui viimeksi ${fmtDate(c.changedAt)}`:''}. Lähde JustWatch TMDB:n kautta, tieto voi olla vanhentunut.</span>
+      ${p.link?`<a class="link" href="${p.link}" target="_blank" rel="noopener">Kaikki vaihtoehdot ja linkit palveluihin ↗</a>`:''}
+      <button class="link" id="repBtn" style="align-self:flex-start">Ilmoita virheellisestä saatavuustiedosta</button></div><div id="repForm"></div>`;
+    $('#repBtn').onclick=()=>reportForm(it,p);
+  }).catch(e=>$('#pv').textContent='Virhe: '+e.message);
+  const onlyMine=$('#onlyMine');onlyMine.onchange=()=>{store.set('onlyMine',onlyMine.checked);renderRecs()};
+  let recs=[];
+  try{
+    let r=await api(`/${type}/${it.id}/recommendations`);
+    if(!r.results.length)r=await api(`/${type}/${it.id}/similar`);
+    recs=r.results.slice(0,20).map(x=>({...x,media_type:x.media_type||type}));
+  }catch(e){$('#recs').textContent='Virhe: '+e.message;return}
+  const provs=await Promise.all(recs.map(x=>providers(x.media_type,x.id).catch(()=>({services:[]}))));
+  recs.forEach((x,i)=>x._p=provs[i]);
+  function renderRecs(){
+    const g=$('#recs');if(!g)return;g.innerHTML='';
+    const list=onlyMine.checked?recs.filter(x=>isBuy()?x._p.stores.length:x._p.services.some(s=>selected.has(s.id))):recs;
+    if(!list.length){g.innerHTML='<span class="m">Ei suosituksia valituissa palveluissa.</span>';return}
+    list.slice(0,12).forEach(x=>g.appendChild(card(x,true)));
+  }
+  renderRecs();
+}
+
+async function renderEpisodeList(id,season){
+  const box=$('#epl');if(!box)return;
+  let d;try{d=await episodes(id,season)}catch(e){box.innerHTML='<h3>Jaksot</h3><span class="m">Jaksoja ei saatu.</span>';return}
+  if(!$('#epl'))return;
+  if(!d.season){box.innerHTML='<h3>Jaksot</h3><span class="m">Ei esitettyjä jaksoja.</span>';return}
+  const now=today(),sc=d.episodes.map(e=>e.air&&e.air<=now?epScore(e):null);
+  const best=Math.max(...sc.filter(Boolean).map(x=>x.v));
+  const opts=Array.from({length:d.seasons},(_,i)=>i+1).map(n=>`<option value="${n}" ${n===d.season?'selected':''}>Kausi ${n}</option>`).join('');
+  box.innerHTML=`<div class="row" style="margin:0 0 10px"><h3 style="margin:0">Jaksot</h3><select id="seasonSel">${opts}</select>
+    ${d.omdb?'':'<span class="note">IMDb-jaksoarviot eivät ole käytössä, näytetään TMDB:n arviot.</span>'}</div>
+    <p class="note">Merkitse katsotut napauttamalla ✓ – kaikki sitä edeltävät jaksot merkitään samalla. Kalenteri ja Jatka katsomista käyttävät tätä.</p>
+    <table>${d.episodes.map((e,i)=>{const fut=!e.air||e.air>now,x=sc[i],w=watchedOf('tv:'+id),seen=epBefore(d.season,e.n,w);
+      return `<tr class="${fut?'future':''}${seen?' seen':''}${x&&x.v===best&&sc.filter(Boolean).length>2?' best':''}"><td><button class="wchk${seen?' on':''}" data-n="${e.n}" aria-label="Katsottu jaksoon ${e.n} asti">✓</button></td><td>${e.n}</td><td>${esc(e.name||'')}${e.type==='finale'?' <span class="note">(päätösjakso)</span>':''}</td>
+      <td class="m">${e.air?new Date(e.air).toLocaleDateString('fi-FI'):''}${fut?' · tulossa':''}</td>
+      <td>${x&&x.v===best&&sc.filter(Boolean).length>2?'<span class="star" title="Kauden paras">★</span> ':''}${e.imdb!=null?`<span class="r imdb"><b>IMDb</b>${f1(e.imdb)}</span> `:''}${e.tmdb?`<span class="r tmdb" title="${e.tmdb.votes} ääntä"><b>TMDB</b>${f1(e.tmdb.rating)}</span>`:''}</td></tr>`}).join('')}</table>`;
+  $('#seasonSel').onchange=e=>renderEpisodeList(id,+e.target.value);
+  box.querySelectorAll('.wchk').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,s=d.season,w=watchedOf('tv:'+id);
+    // napautus katsottuun jaksoon perääntyy edelliseen, muuten merkitään tähän asti
+    const val=epBefore(s,n,w)?(n>1?{s,e:n-1}:s>1?{s:s-1,e:999}:null):{s,e:n};
+    setWatched('tv:'+id,val);renderEpisodeList(id,s);renderContinue()});
+}
+
+function reportForm(it,p){
+  const f=document.createElement('form');f.className='report';
+  f.innerHTML=`<strong>Mikä tieto on väärin?</strong>
+   <select name="svc">${SERVICES.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select>
+   <select name="kind"><option value="missing">Nimike ON tässä palvelussa, mutta sitä ei näytetä</option><option value="wrong">Nimike EI ole tässä palvelussa, vaikka niin näytetään</option><option value="partial">Vain osa kausista on palvelussa</option></select>
+   <textarea name="note" rows="2" placeholder="Lisätietoa (valinnainen)"></textarea>
+   <div class="row"><button class="btn">Tallenna ilmoitus</button></div>`;
+  f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f);
+    const reps=store.get('reports',[]);
+    reps.push({at:new Date().toISOString(),type:it.media_type,id:it.id,title:titleOf(it),service:ALIAS[fd.get('svc')].name,kind:fd.get('kind'),note:fd.get('note'),shown:p.services.map(s=>s.name)});
+    store.set('reports',reps);updRep();f.outerHTML='<p class="note">Kiitos! Ilmoitus tallennettu.</p>'};
+  $('#repForm').replaceChildren(f);
+}
+function updRep(){$('#repCount').textContent=store.get('reports',[]).length}
+$('#reportsBtn').onclick=()=>{
+  const reps=store.get('reports',[]);const d=$('#repDlg');
+  const kinds={missing:'puuttuu',wrong:'ei oikeasti palvelussa',partial:'vain osa kausista'};
+  d.innerHTML=`<div><div class="top"><h2 class="sec">Virheilmoitukset</h2><button class="link" id="c2">Sulje ✕</button></div>
+   ${reps.length?`<ul>${reps.map(r=>`<li>${esc(r.title)} · ${esc(r.service)}: ${kinds[r.kind]} <span class="note">${fmtDate(r.at)}${r.note?' · '+esc(r.note):''}</span></li>`).join('')}</ul>`:'<p class="m">Ei ilmoituksia.</p>'}
+   <div class="row"><button class="btn" id="exp">Lataa JSON</button><button class="btn" id="clr">Tyhjennä</button></div></div>`;
+  d.showModal();$('#c2').onclick=()=>d.close();
+  $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(reps,null,2)],{type:'application/json'}));a.download='virheilmoitukset.json';a.click()};
+  $('#clr').onclick=()=>{store.set('reports',[]);updRep();d.close()};
+};
+
+function renderServices(){
+  const box=$('#services');box.innerHTML='';
+  SERVICES.forEach(s=>{const b=document.createElement('button');b.className='sv';b.style.setProperty('--c',s.color);b.innerHTML=`<i></i>${s.name}`;b.setAttribute('aria-pressed',selected.has(s.id));
+    b.onclick=()=>{selected.has(s.id)?selected.delete(s.id):selected.add(s.id);store.set('services',[...selected]);renderServices();load()};box.appendChild(b)});
+}
+function showKey(){$('#keyRow').classList.remove('hidden');setStatus('Syötä TMDB API -avain aloittaaksesi.')}
+$('#saveKey').onclick=()=>{KEY=$('#keyInput').value.trim();store.set('tmdbKey',KEY);$('#keyRow').classList.add('hidden');load()};
+let tmr;$('#q').oninput=()=>{clearTimeout(tmr);tmr=setTimeout(()=>load(),400)};
+$('#qx').onclick=e=>{e.preventDefault();clearSearch();$('#q').focus()};
+// Enter sulkee näppäimistön, jolloin tulokset näkyvät; Esc tyhjentää
+$('#q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(tmr);load();$('#q').blur()}else if(e.key==='Escape')clearSearch()};
+$('#type').onchange=()=>load();
+function updSummary(){
+  const t=$('#type').value,g=curGenre(),e=ERAS.find(x=>x.k===era),n=selected.size;
+  const parts=[t==='movie'?'Elokuvat':t==='tv'?'Sarjat':'',g&&g.k?g.name:'',e&&e.k?e.name:'',
+    isBuy()?'kaikki kaupat':n===SERVICES.length?'kaikki palvelut':n<=2?[...selected].map(i=>ALIAS[i].name).join(', ')||'ei palveluita':n+' palvelua'].filter(Boolean);
+  $('#fsum').textContent=parts.join(' · ');
+}
+function renderAvail(){
+  document.querySelectorAll('#avail button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===avail);b.onclick=()=>{avail=b.dataset.v;store.set('avail',avail);renderAvail();load()}});
+  $('#services').classList.toggle('hidden',isBuy());
+}
+renderAvail();
+$('#fbtn').onclick=()=>{const open=$('#fpanel').classList.toggle('hidden')===false;$('#fbtn').setAttribute('aria-expanded',open)};
+const BROWSE=['hot','popular','top','episodes','new'];
+const DOCK=[
+  {k:'browse',name:'Selaa',svg:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'},
+  {k:'calendar',name:'Kalenteri',svg:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'},
+  {k:'list',name:'Lista',svg:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'},
+  {k:'match',name:'Mätsäys',svg:'<rect x="3" y="6" width="10" height="14" rx="1.5" transform="rotate(-8 8 13)"/><rect x="11" y="4" width="10" height="14" rx="1.5" transform="rotate(8 16 11)"/>'},
+  {k:'tonight',name:'Tänään',svg:'<path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'},
+];
+let lastBrowse=BROWSE.includes(view)?view:store.get('lastBrowse','hot');
+function clearSearch(){$('#q').value='';load()}
+function go(v){if($('#q').value){$('#q').value=''}view=v;if(BROWSE.includes(v)){lastBrowse=v;store.set('lastBrowse',v)}store.set('view',view);renderViews();scrollTo({top:0});load()}
+function renderViews(){
+  const browsing=BROWSE.includes(view);
+  const box=$('#views');box.innerHTML='';box.classList.toggle('hidden',!browsing);
+  VIEWS.filter(v=>BROWSE.includes(v.k)).forEach(v=>{const b=document.createElement('button');b.className='tab';b.textContent=v.name;if(v.title)b.title=v.title;b.setAttribute('aria-pressed',view===v.k);
+    b.onclick=()=>go(v.k);box.appendChild(b)});
+  const n=Object.keys(LIST).length;
+  $('#dock').innerHTML=DOCK.map(d=>`<button data-k="${d.k}" aria-pressed="${d.k==='browse'?browsing:view===d.k}"><svg viewBox="0 0 24 24" aria-hidden="true">${d.svg}</svg>${d.name}${d.k==='list'&&n?`<span class="cnt">${n}</span>`:''}</button>`).join('');
+  $('#dock').querySelectorAll('button').forEach(b=>b.onclick=()=>b.dataset.k==='tonight'?openTonight():go(b.dataset.k==='browse'?lastBrowse:b.dataset.k));
+}
+$('#genre').innerHTML=GENRES.map(g=>`<option value="${g.k}">${g.name}</option>`).join('');$('#genre').value=genre;
+$('#era').innerHTML=ERAS.map(e=>`<option value="${e.k}">${e.name}</option>`).join('');$('#era').value=era;
+$('#genre').onchange=e=>{genre=e.target.value;store.set('genre',genre);load()};
+$('#era').onchange=e=>{era=e.target.value;store.set('era',era);load()};
+$('#more').onclick=()=>{page++;load(false)};
+// tietosivu: otsikko näkyy yläpalkissa, kun on vieritetty; klikkaus taustaan sulkee
+const dlg=$('#dlg');dlg.addEventListener('scroll',()=>dlg.classList.toggle('scrolled',dlg.scrollTop>120));
+document.querySelectorAll('dialog').forEach(x=>x.addEventListener('click',e=>{if(e.target===x)x.close()}));
+if(!VIEWS.some(v=>v.k===view))view='hot';
+
+// ---- Lisää kotivalikkoon: Android/Chrome-asennuskehote tai iPhonen ohje ----
+let installEvt=null;
+const SHARE_SVG='<svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+function a2hsShow(){
+  const can=!standalone&&(isIOS||installEvt);
+  $('#a2hsLink').classList.toggle('hidden',!can);
+  $('#a2hs').classList.toggle('hidden',!can||store.get('a2hsHide',false));
+}
+function a2hsGo(){
+  if(installEvt){installEvt.prompt();installEvt.userChoice.then(c=>{if(c.outcome==='accepted'){store.set('a2hsHide',true);installEvt=null;a2hsShow()}});return}
+  const d=$('#a2hsDlg');
+  d.innerHTML=`<div class="bar"><span style="opacity:1">Lisää kotivalikkoon</span><button class="x" id="a2Close" aria-label="Sulje">×</button></div><ol class="steps">
+    <li><span>Avaa tämä sivu <b>Safarissa</b> (ei esim. Instagramin sisäisessä selaimessa).</span></li>
+    <li><span>Napauta <b>jakopainiketta</b> ${SHARE_SVG}. Uudessa Safarissa se löytyy osoiterivin vierestä <b>⋯</b>-valikosta.</span></li>
+    <li><span>Vieritä alas ja valitse <b>Lisää Koti-valikkoon</b>.</span></li>
+    <li><span>Napauta <b>Lisää</b>. Misä. ilmestyy kotinäytölle omalla kuvakkeellaan – avaa se sieltä, niin ilmoituksetkin toimivat.</span></li></ol>`;
+  d.showModal();$('#a2Close').onclick=()=>d.close();
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;a2hsShow()});
+$('#a2hsBtn').onclick=a2hsGo;$('#a2hsLink').onclick=a2hsGo;
+$('#a2hsX').onclick=()=>{store.set('a2hsHide',true);a2hsShow()};
+a2hsShow();
+{const sc=(new URLSearchParams(location.search).get('sync')||'').toUpperCase().replace(/[^A-Z2-9]/g,'');
+  if(sc.length===8){store.set('syncCode',sc);view='list';history.replaceState(null,'','/tv/')}}
+if(syncCode())doSync().catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&syncCode())doSync().catch(()=>{})});
+renderViews();renderServices();updRep();load();
+</script>
+</body>
+</html>
